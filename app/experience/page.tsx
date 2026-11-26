@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { Briefcase, Calendar, MapPin, Award, CheckCircle2, ChevronRight, BookOpen, Clock, ShieldCheck, ArrowRight, Cpu } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/lib/data';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Experience | Muhammad Hafizh Maulidan',
-  description: 'Career journey, dairy plant leadership, IoT systems deployments, and leadership decision journal.',
-};
+  description: 'Career journey, dairy plant leadership, raw milk quality analytics, IoT deployments, and leadership decision journal.',
+  path: '/experience',
+});
 
 export default function ExperiencePage() {
   return (

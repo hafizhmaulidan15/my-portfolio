@@ -147,7 +147,7 @@ export const PORTFOLIO_DATA = {
 
   experience: [
     {
-      role: "Head of Unit",
+      role: "Head of Unit Production & Operations",
       company: "Rumah Susu Indonesia",
       location: "Tasikmalaya, West Java (On-Site)",
       period: "Mar 2026 – Present",
@@ -174,8 +174,8 @@ export const PORTFOLIO_DATA = {
       role: "Production Assistant",
       company: "Mitrayasa Dairy Natural",
       location: "Tasikmalaya, West Java (On-Site)",
-      period: "Mar 2026 – Present",
-      type: "Concurrent · Production Floor & Receiving QC",
+      period: "Apr 2026 – Present",
+      type: "Contract · Production Floor & Receiving QC",
       kpis: [
         { label: "Weekly Intake", val: "10–50K L" },
         { label: "Reception Tests", val: "6 per load" }
@@ -192,6 +192,30 @@ export const PORTFOLIO_DATA = {
         "Coordinated daily scheduling with the cooperative head so weekly volume reached the line without holding raw milk beyond its stability window."
       ],
       skills: ["Raw Milk Reception", "Adulteration Screening", "Antibiotic Residue Testing", "Mastitis Screening", "Bacterial Testing", "Floor Operations"]
+    },
+    {
+      role: "Machine Learning & Data Engineer",
+      company: "Mitrayasa Dairy Natural",
+      location: "Tasikmalaya, West Java (On-Site)",
+      period: "Sep 2026 – Present",
+      type: "Full-Time · Data & Quality Analytics",
+      kpis: [
+        { label: "Weekly Intake", val: "10–50K L" },
+        { label: "Model Scope", val: "Container-Level" },
+        { label: "Output", val: "Risk Scoring" }
+      ],
+      overview: "Turns container-level reception data into predictive quality scores, so floor teams can prioritise high-risk milk before pasteurisation instead of discovering deviations mid-batch.",
+      responsibilities: [
+        "Built and trained machine learning models on daily raw milk reception data (pH, fat, SNF, protein, alcohol stability, and adulteration screening) across weekly intake volumes of 10,000–50,000 litres.",
+        "Developed automated quality scoring and anomaly detection pipelines to flag early spoilage, chemical adulteration (peroxide and carbonate), and mastitis indicators per container prior to pasteurisation.",
+        "Engineered predictive models linking raw milk composition to downstream cheese curd yield and batch stability, feeding outputs into daily production dashboards."
+      ],
+      achievements: [
+        "Moved raw milk quality evaluation from reactive manual checks to predictive risk scoring, helping floor teams prioritise high-grade cooperative batches and catch deviations earlier.",
+        "Structured historical reception logs into clean, standardized datasets, closing manual recording gaps and enabling objective supplier benchmarking.",
+        "Connected lab quality metrics to production scheduling, reducing batch coagulation variability and supporting more consistent curd yield."
+      ],
+      skills: ["Machine Learning", "Python", "Anomaly Detection", "Predictive Modeling", "Data Engineering", "Quality Scoring"]
     },
     {
       role: "Web Project Lead",
@@ -624,7 +648,7 @@ export const PORTFOLIO_DATA = {
         },
         {
           name: "Data Analytics & ML Models",
-          description: "Python (Pandas, NumPy, Scikit-Learn) for milk quality grading classification (Random Forest / XGBoost) and financial screener tooling.",
+          description: "Python (Pandas, NumPy, Scikit-Learn) models that score raw milk adulteration risk and predict cheese curd yield before processing.",
           badge: "Python / Data Science"
         },
         {

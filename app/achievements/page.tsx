@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { Award, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/lib/data';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Achievements | Muhammad Hafizh Maulidan',
   description: 'Documented operational wins, production records, and standardized SOP architectures.',
-};
+  path: '/achievements',
+});
 
 export default function AchievementsPage() {
   return (

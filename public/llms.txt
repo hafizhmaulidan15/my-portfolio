@@ -1,25 +1,35 @@
-# Muhammad Hafizh Maulidan, Operations & Production Leader
+# Muhammad Hafizh Maulidan, Dairy Production & Operations Leader
 
-> Head of Unit at Rumah Susu Indonesia. Specializing in dairy manufacturing, production optimization, and quality systems.
+> Head of Unit Production & Operations at Rumah Susu Indonesia. Also Production Assistant and Machine Learning & Data Engineer at Mitrayasa Dairy Natural. Dairy manufacturing, quality systems, and predictive quality analytics.
 
 ## Quick Links
 - [LinkedIn](https://www.linkedin.com/in/hafizhmaulidan/)
 - [GitHub](https://github.com/hafizhmaulidan15)
 - [Portfolio](https://portfolio-muhammad-hafizh-maulidan.vercel.app)
+- [About](https://portfolio-muhammad-hafizh-maulidan.vercel.app/about)
+- [Experience](https://portfolio-muhammad-hafizh-maulidan.vercel.app/experience)
+- [Impact & QC Case Files](https://portfolio-muhammad-hafizh-maulidan.vercel.app/impact)
+- [Achievements](https://portfolio-muhammad-hafizh-maulidan.vercel.app/achievements)
+- [Skills](https://portfolio-muhammad-hafizh-maulidan.vercel.app/skills)
+- [Contact](https://portfolio-muhammad-hafizh-maulidan.vercel.app/contact)
 
 ## Core Expertise
-- Operations & Production Management
-- Dairy Manufacturing & Cold Chain
-- SOP Development & QC Systems
-- Supply Chain Coordination
-- Process Optimization
-- Team Leadership
+- Dairy Manufacturing & Cheese Production
+- Production Planning & Operations Management
+- Quality Assurance, Food Safety & SOP Architecture
+- Raw Milk Reception Testing & Adulteration Screening
+- Cold Chain & Inter-City Distribution
+- Machine Learning for Quality Scoring & Yield Prediction
+- Team Leadership & Shift Ownership
 
 ## Key Metrics
-- 2,000–3,500 L/week production volume
-- <1% quality reject rate
-- 4-person lean team
-- 25,000 units/batch capacity
+- 52.4K litres of raw milk logged across 30 deliveries
+- 0.35% reject rate
+- 12 core SOPs enforced
+- 10,000–50,000 L weekly intake
+- Mozzarella scaled to 1,000 pcs per batch
+- Cheddar R&D reaching 113.8% yield
+- Cold storage held at 2–8 °C
 
 ## Full Context
 For the complete portfolio with project details, experience, and certifications:

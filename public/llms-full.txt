@@ -2,52 +2,70 @@
 
 ## Identity
 - **Name:** Muhammad Hafizh Maulidan
-- **Role:** Head of Unit & Production Leader at Rumah Susu Indonesia
-- **Location:** Bogor / Tasikmalaya, West Java, Indonesia
+- **Role:** Head of Unit Production & Operations at Rumah Susu Indonesia; Production Assistant and Machine Learning & Data Engineer at Mitrayasa Dairy Natural
+- **Location:** Tasikmalaya, West Java, Indonesia
 - **Languages:** Indonesian (native), English (professional)
-- **Education:** B.Eng, IPB University (Institut Pertanian Bogor), GPA 3.33/4.00
+- **Education:** IPB University, Bachelor of Technology, Computer Engineering Technology
 
 ## Professional Summary
-Operations & Production Leader with hands-on experience in end-to-end dairy manufacturing. Background encompasses the full dairy value chain, from raw milk quality assessment and pasteurization to cold chain distribution and quality systems. Proven track record scaling production from initial setup to 2,000–3,500 liters per week while maintaining a reject rate under 1%.
+Dairy production and operations leader with hands-on experience across the full value chain: raw milk reception and screening, pasteurisation, cheese making, packaging, and cold chain distribution. Built the Tasikmalaya processing unit from the ground up, wrote and enforced 12 core SOPs, and holds a 0.35% reject rate. On the data side, builds machine learning models that score raw milk adulteration risk and predict curd yield before processing.
 
-## Current Role, Head of Unit at Rumah Susu Indonesia
-- Lead daily production operations for pasteurized milk and moza cheese
-- Manage lean team of 4 across receiving, processing, QC, and distribution
-- Developed complete SOP architecture and QC protocols
-- Implemented lactoscan analysis, alcohol test, and peroxide test procedures
-- Designed and deployed cold chain monitoring system
-- Built milk quality dashboard for real-time decision support
-- Coordinate supply chain from raw milk procurement to distribution
+## Current Roles
+
+### Head of Unit Production & Operations, Rumah Susu Indonesia (Mar 2026 – Present)
+- Directs daily production, facility maintenance, hygiene, and commercial targets for the Tasikmalaya plant.
+- Manages production scheduling and raw milk sourcing with local dairy cooperatives.
+- Enforces 12 core SOPs across production, CIP sanitation, and food safety.
+- Runs Lactoscan, antibiotic residue, and peroxide testing as release gates.
+- Built a React + Google Sheets dashboard for intake, inventory, and distribution visibility.
+- Maintains 2–8 °C cold storage and standardised inter-city cargo loading.
+- Scaled mozzarella to 1,000 pieces per batch; led cheddar R&D to a 113.8% yield.
+- Holds reject rate at 0.35% and waste under 3%.
+
+### Production Assistant, Mitrayasa Dairy Natural (Apr 2026 – Present)
+- Runs daily floor operations across 10,000–50,000 L of raw milk per week.
+- Performs container-level reception testing: pH, peroxide and carbonate adulteration, antibiotic residue, and mastitis screening.
+- Runs bacterial testing on each container before it enters the production line.
+
+### Machine Learning & Data Engineer, Mitrayasa Dairy Natural (Sep 2026 – Present)
+- Builds models on daily reception data: pH, fat, SNF, protein, alcohol stability, and adulteration results.
+- Develops quality scoring and anomaly detection pipelines for spoilage risk, chemical adulteration, and mastitis indicators.
+- Predicts downstream cheese curd yield and batch stability from raw milk composition.
+- Structured historical reception logs into clean datasets for objective supplier benchmarking.
+
+## Distribution Network
+Tasikmalaya is the production hub, supplying Bogor, Lampung, and Sukabumi through cold chain transit.
 
 ## Key Projects
 
-### Rumah Susu Inventory Dashboard
-Real-time inventory management dashboard using Next.js, TypeScript, and Google Sheets API. Provides live stock opname monitoring and supply chain visibility for dairy production.
+### Raw Milk Quality Dashboard
+Real-time intake, inventory, and distribution tracking for the Tasikmalaya plant. Replaced manual paper tallies with container-level data and KPI visibility.
 
-### Milk Quality Prediction Model
-Machine learning model that predicts pasteurized milk quality grade from 7 production parameters. Achieves 0.92 F1 weighted score using Random Forest and XGBoost classifiers.
+### Predictive Quality Models
+Machine learning models that score raw milk adulteration risk per container and link composition profiles to cheese curd yield, integrated into daily production monitoring.
 
-### Production Operations SOP Suite
-Comprehensive production architecture and standard operating procedures for dairy processing at 25,000 units per batch capacity. Covers raw milk receiving, pasteurization, filling, cold storage, and distribution.
+### Production SOP Suite
+12 core SOPs covering raw milk receiving, pasteurisation, CIP sanitation, cheese making, packaging, cold holding, and cargo securing.
+
+### QC Case Files
+Documented troubleshooting cases with issue, root cause, action, result, and the SOP change that followed: failed-stretch mozzarella reworked into cheddar, alcohol-test rejection recovery, vat temperature deviation, and over-salted curd recovery.
 
 ## Skills
-
-### Operations & Production Management
-SOP Development, Cold Chain Management, Production Planning, Quality Control (Lactoscan, Alcohol & Peroxide Tests), Traceability Systems, Supply Chain Coordination, Team Leadership, Inventory Management, Food Safety
-
-### Engineering & Technical Foundation
-Data Analysis & Machine Learning (Python, scikit-learn, TensorFlow), IoT Systems (ESP32, sensors), Web Development (React, Next.js, Node.js), IT Support
+- Operations & Production Management
+- SOP Architecture & Standardisation
+- Quality Control (Lactoscan, alcohol stability, peroxide, pH)
+- Food Safety & Antibiotic Stewardship
+- Cold Chain & Inter-City Logistics
+- Inventory, Traceability & Batch Records
+- Data Analysis & Machine Learning (Python, scikit-learn)
+- IoT Systems (ESP32, sensors, relay control)
+- Web Development (React, Next.js, TypeScript)
 
 ## Certifications
-- LSP Digital Marketing (BNSP certified)
-- Machine Learning Operations (DBS Foundation)
-- Data Science & AI (DBS Foundation)
-- Basic Barista (BNSP certified)
-- Occupational Health & Safety (K3)
-- MS Excel for Data Processing
-
-## Publications
-- "Response of Strawberry Microgreen Growth to LED Light Color Variations", research on controlled environment agriculture
+- Responsible Use of Antibiotics in Livestock, FAO (Oct 2026), ID 8919176492MM
+- Science and Risk Analysis in Codex, FAO (Nov 2026)
+- Hardware Installation Supervisor, BNSP (Sep 2025 – 2028), ID 213/LSP.928.1/IX/2025
+- Integrated Speaking English, Language Center (Nov 2025), No. 2864/IS/XI/2025
 
 ## Contact
 - LinkedIn: https://www.linkedin.com/in/hafizhmaulidan/

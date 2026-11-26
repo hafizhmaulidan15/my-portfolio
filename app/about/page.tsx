@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { Factory, ShieldCheck, CheckCircle2, ArrowRight, UserCheck, BookOpen, Compass, Award, GraduationCap } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/lib/data';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About | Muhammad Hafizh Maulidan',
   description: 'Leadership philosophy, operational background, and dairy manufacturing across Rumah Susu Indonesia and Mitrayasa Dairy Natural.',
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (
@@ -68,13 +70,19 @@ export default function AboutPage() {
               <div className="pb-3 border-b border-white/10">
                 <span className="text-xs text-gray-400 block">Current Roles</span>
                 <span className="font-semibold text-white text-base">
-                  Head of Unit
+                  Head of Unit Production & Operations
                 </span>
                 <span className="text-xs text-gray-300 block">
                   Rumah Susu Indonesia · Tasikmalaya Plant
                 </span>
                 <span className="font-semibold text-white text-base block pt-2">
                   Production Assistant
+                </span>
+                <span className="text-xs text-gray-300 block">
+                  Mitrayasa Dairy Natural · Tasikmalaya
+                </span>
+                <span className="font-semibold text-white text-base block pt-2">
+                  Machine Learning & Data Engineer
                 </span>
                 <span className="text-xs text-gray-300 block">
                   Mitrayasa Dairy Natural · Tasikmalaya

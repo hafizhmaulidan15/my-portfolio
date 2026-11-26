@@ -3,6 +3,14 @@ import { ArrowUpRight, ArrowRight, ShieldCheck, Factory, Award, TrendingUp, Spar
 import FloorTelemetryWidget from '@/components/FloorTelemetryWidget';
 import EndorsementSection from '@/components/EndorsementSection';
 import { PORTFOLIO_DATA } from '@/lib/data';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'Muhammad Hafizh Maulidan | Dairy Production, Quality & Plant Operations',
+  description:
+    'Head of Unit Production & Operations at Rumah Susu Indonesia and Machine Learning & Data Engineer at Mitrayasa Dairy Natural. Plant leadership, 12 SOPs, raw milk QC, and cold chain across West Java.',
+  path: '/',
+});
 
 export default function HomePage() {
   return (
@@ -37,7 +45,7 @@ export default function HomePage() {
 
             {/* Subheading */}
             <p className="text-lg text-[#4B5563] leading-relaxed max-w-2xl font-normal">
-              Built for scale, grounded in data. Heading Rumah Susu Indonesia&apos;s processing plant while running floor operations and raw milk reception testing at Mitrayasa Dairy Natural — SOPs, cheese vat processing, and multi-city cold chain logistics.
+              Built for scale, grounded in data. Heading Rumah Susu Indonesia&apos;s processing plant while running floor operations, raw milk reception testing, and predictive quality models at Mitrayasa Dairy Natural — SOPs, cheese vat processing, and multi-city cold chain logistics.
             </p>
 
             {/* Primary Action Buttons */}
