@@ -6,6 +6,7 @@
 - **Location:** Tasikmalaya, West Java, Indonesia
 - **Languages:** Indonesian (native), English (professional)
 - **Education:** IPB University, Bachelor of Technology, Computer Engineering Technology
+- **Availability:** Indonesia, regional Australia (Working Holiday Visa Subclass 462, no sponsorship required), and New Zealand
 
 ## Professional Summary
 Dairy production and operations leader with hands-on experience across the full value chain: raw milk reception and screening, pasteurisation, cheese making, packaging, and cold chain distribution. Built the Tasikmalaya processing unit from the ground up, wrote and enforced 12 core SOPs, and holds a 0.35% reject rate. On the data side, builds machine learning models that score raw milk adulteration risk and predict curd yield before processing.
@@ -53,6 +54,7 @@ Documented troubleshooting cases with issue, root cause, action, result, and the
 ## Skills
 - Operations & Production Management
 - SOP Architecture & Standardisation
+- CIP Sanitation & Hygiene Control
 - Quality Control (Lactoscan, alcohol stability, peroxide, pH)
 - Food Safety & Antibiotic Stewardship
 - Cold Chain & Inter-City Logistics
@@ -67,7 +69,11 @@ Documented troubleshooting cases with issue, root cause, action, result, and the
 - Hardware Installation Supervisor, BNSP (Sep 2025 – 2028), ID 213/LSP.928.1/IX/2025
 - Integrated Speaking English, Language Center (Nov 2025), No. 2864/IS/XI/2025
 
+## International Pathways & Availability
+- Australia: Preparing for hands-on dairy processing, quality assurance, and dairy farm roles in regional Australia under the Working Holiday Visa (Subclass 462) pathway (no employer sponsorship required).
+- New Zealand: Pursuing dairy/agribusiness industry roles alongside postgraduate Master's studies in Agribusiness Management.
+
 ## Contact
 - LinkedIn: https://www.linkedin.com/in/hafizhmaulidan/
-- GitHub: https://github.com/hafizhmaulidan15
+- GitHub: https://github.com/hafizh-maulidan15
 - Portfolio: https://portfolio-muhammad-hafizh-maulidan.vercel.app

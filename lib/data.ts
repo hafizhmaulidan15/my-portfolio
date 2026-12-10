@@ -116,7 +116,7 @@ export const PORTFOLIO_DATA = {
     location: "Tasikmalaya, Jawa Barat (UTC+7)",
     currentShift: "Shift Siang · Pasteurization & Packaging",
     nextShiftCountdown: "Ready for Dispatch",
-    lineStatus: "Optimal Running · Temperature 2–8°C Controlled",
+    lineStatus: "Optimal Running · Temperature 2–4°C Controlled",
     lastBatchId: "MZ-160626-01",
     latestVolumeIntake: "1,308 L · latest intake 02 Nov 2026",
     cleanInPlaceStatus: "Verified & Neutralized"
@@ -184,14 +184,15 @@ export const PORTFOLIO_DATA = {
       responsibilities: [
         "Ran daily production floor operations handling 10,000–50,000 litres of raw milk per week.",
         "Performed reception testing on every incoming milk container: pH, peroxide and carbonate adulteration screening, antibiotic residue, and mastitis screening.",
-        "Ran bacterial testing on each milk container before it entered the production line."
+        "Ran bacterial testing on each milk container before it entered the production line.",
+        "Executed hands-on pre- and post-production Cleaning-in-Place (CIP) chemical sanitation cycles, verifying chemical dosing, hot water circulation, and final rinse pH neutrality prior to line start-up."
       ],
       achievements: [
         "Sustained container-by-container testing across 8 months of operation at weekly intake volumes of 10,000–50,000 litres.",
         "Moved quality gatekeeping to the point of entry, so deviations were flagged before pasteurisation rather than after a batch was already committed.",
         "Coordinated daily scheduling with the cooperative head so weekly volume reached the line without holding raw milk beyond its stability window."
       ],
-      skills: ["Raw Milk Reception", "Adulteration Screening", "Antibiotic Residue Testing", "Mastitis Screening", "Bacterial Testing", "Floor Operations"]
+      skills: ["Raw Milk Reception", "CIP Sanitation", "Adulteration & Antibiotic Screening", "Lactoscan", "Mastitis & Bacterial Testing", "Floor Operations"]
     },
     {
       role: "Machine Learning & Data Engineer",
@@ -304,7 +305,7 @@ export const PORTFOLIO_DATA = {
     {
       title: "Hardware Installation Supervisor",
       issuer: "BNSP (Badan Nasional Sertifikasi Profesi)",
-      validity: "Sep 2025 – 2028",
+      validity: "Sep 2025 – Sep 2027",
       credentialId: "213/LSP.928.1/IX/2025"
     },
     {
@@ -375,7 +376,7 @@ export const PORTFOLIO_DATA = {
       date: "June 23, 2026",
       title: "First Mozzarella Commercial Shipment to Bogor",
       status: "COMPLETED",
-      keyDecision: "Shipped 211 pcs avg (422 total @200g, 42.2kg total) to Zarafa Bogor via insulated box truck with frozen styrofoam thermal packing.",
+      keyDecision: "Shipped inaugural commercial batch of 211 packs (@200g, 42.2 kg total) to Zarafa Bogor via insulated box truck with frozen styrofoam thermal packing.",
       actionPlan: [
         "Tempered cheese out of freezer H-1 to stabilize core temperature.",
         "Vacuum sealed and loaded in corrugated styrofoam blocks.",
@@ -607,13 +608,18 @@ export const PORTFOLIO_DATA = {
         },
         {
           name: "Cold Chain Management",
-          description: "Maintained 2–8°C thermal integrity across chilling tanks, cold storage, and refrigerated delivery trucks to Bogor & Sukabumi.",
-          badge: "2°C – 8°C Strict"
+          description: "Maintained 2–4°C plant cold storage and 2–8°C inter-city refrigerated transit to Bogor & Sukabumi.",
+          badge: "2–4 °C / 2–8 °C"
         },
         {
           name: "Quality Control & Lab Testing",
           description: "Lactoscan multi-parameter testing, alcohol coagulation, peroxide adulteration screening, pH monitoring, and 3-batch retention.",
           badge: "Reject < 1%"
+        },
+        {
+          name: "CIP Sanitation & Hygiene Control",
+          description: "Pre- and post-production Cleaning-in-Place (CIP) cycles, chemical dosing verification, thermal circulation, final rinse pH/TDS checks, and manual teardown of pumps, valves, and transfer lines.",
+          badge: "Chemical & Thermal CIP"
         },
         {
           name: "Supplier Intelligence (KPS)",
@@ -689,8 +695,8 @@ export const PORTFOLIO_DATA = {
       a: "Through disciplined multi-stage controls: pre-cooling storage tanks to 2–4°C, verifying transport truck insulation, using certified food-grade styrofoam containers with ice packs, and enforcing ratchet cargo securing standards to prevent transit shifting."
     },
     {
-      q: "Are you open to operations consulting or full-time relocation?",
-      a: "Yes. I am available for full-time production leadership, plant setup, and operations consulting roles across Indonesia and internationally. I typically respond to all inquiries within 24 hours."
+      q: "Are you open to international relocation, operations roles, or agribusiness collaborations?",
+      a: "Yes. I am actively preparing for hands-on dairy processing, quality control, and farm operations roles in regional Australia (Working Holiday Visa Subclass 462, requiring no employer sponsorship) and New Zealand, alongside postgraduate pathways in Agribusiness Management. I typically respond to all inquiries within 24 hours."
     }
   ]
 };

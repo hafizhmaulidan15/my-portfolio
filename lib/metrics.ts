@@ -31,7 +31,12 @@ export function calculateRejectRate(rejectLiters: number, totalProcessedLiters: 
  * Validates if intake milk meets SNF (Solid-Non-Fat) and Fat QC minimums
  * Indonesian SNF standard: >= 7.8%, Fat: >= 3.0%
  */
-export function validateMilkQuality(fat: number, snf: number, alcoholPass: boolean): {
+export function validateMilkQuality(
+  fat: number,
+  snf: number,
+  alcoholPass: boolean,
+  lang: 'en' | 'id' = 'en'
+): {
   passed: boolean;
   grade: 'Tier 1' | 'Tier 2' | 'Substandard';
   notes: string;
@@ -40,7 +45,10 @@ export function validateMilkQuality(fat: number, snf: number, alcoholPass: boole
     return {
       passed: false,
       grade: 'Substandard',
-      notes: 'Failed alcohol coagulation test. Acidity too high.'
+      notes:
+        lang === 'id'
+          ? 'Gagal uji koagulasi alkohol. Tingkat keasaman terlalu tinggi.'
+          : 'Failed alcohol coagulation test. Acidity too high.'
     };
   }
 
@@ -48,7 +56,10 @@ export function validateMilkQuality(fat: number, snf: number, alcoholPass: boole
     return {
       passed: true,
       grade: 'Tier 1',
-      notes: 'Premium cheese-grade milk suitable for Mozzarella and Cheddar.'
+      notes:
+        lang === 'id'
+          ? 'Susu kualitas premium untuk Mozzarella dan Cheddar.'
+          : 'Premium cheese-grade milk suitable for Mozzarella and Cheddar.'
     };
   }
 
@@ -56,13 +67,19 @@ export function validateMilkQuality(fat: number, snf: number, alcoholPass: boole
     return {
       passed: true,
       grade: 'Tier 2',
-      notes: 'Standard pasteurized drinking milk grade.'
+      notes:
+        lang === 'id'
+          ? 'Susu minum pasteurisasi kualitas standar.'
+          : 'Standard pasteurized drinking milk grade.'
     };
   }
 
   return {
     passed: false,
     grade: 'Substandard',
-    notes: 'Below SNF or Fat minimum standard. Reject batch.'
+    notes:
+      lang === 'id'
+        ? 'Di bawah standar minimum SNF atau Fat. Batch ditolak.'
+        : 'Below SNF or Fat minimum standard. Reject batch.'
   };
 }

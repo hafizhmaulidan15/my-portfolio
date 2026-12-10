@@ -4,7 +4,7 @@
 
 ## Quick Links
 - [LinkedIn](https://www.linkedin.com/in/hafizhmaulidan/)
-- [GitHub](https://github.com/hafizhmaulidan15)
+- [GitHub](https://github.com/hafizh-maulidan15)
 - [Portfolio](https://portfolio-muhammad-hafizh-maulidan.vercel.app)
 - [About](https://portfolio-muhammad-hafizh-maulidan.vercel.app/about)
 - [Experience](https://portfolio-muhammad-hafizh-maulidan.vercel.app/experience)
@@ -17,6 +17,7 @@
 - Dairy Manufacturing & Cheese Production
 - Production Planning & Operations Management
 - Quality Assurance, Food Safety & SOP Architecture
+- CIP Sanitation & Hygiene Control
 - Raw Milk Reception Testing & Adulteration Screening
 - Cold Chain & Inter-City Distribution
 - Machine Learning for Quality Scoring & Yield Prediction
@@ -29,7 +30,11 @@
 - 10,000–50,000 L weekly intake
 - Mozzarella scaled to 1,000 pcs per batch
 - Cheddar R&D reaching 113.8% yield
-- Cold storage held at 2–8 °C
+- Plant cold storage held at 2–4 °C; inter-city transit at 2–8 °C
+
+## International Pathways & Availability
+- Australia: Preparing for hands-on dairy processing, quality assurance, and dairy farm roles in regional Australia under the Working Holiday Visa (Subclass 462) pathway (no employer sponsorship required).
+- New Zealand: Pursuing dairy/agribusiness industry roles alongside postgraduate Master's studies in Agribusiness Management.
 
 ## Full Context
 For the complete portfolio with project details, experience, and certifications:

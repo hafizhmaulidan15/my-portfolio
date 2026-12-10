@@ -2,76 +2,109 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Layers, Factory, Cpu, CheckCircle2, ArrowRight, ShieldCheck, Thermometer, Database } from 'lucide-react';
+import { Layers, Factory, Cpu, ArrowRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/lib/data';
+import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
+import { useLanguage } from '@/components/LanguageProvider';
+
+const COPY = {
+  en: {
+    kicker: 'TECHNICAL & OPERATIONAL CAPABILITIES',
+    titleLead: 'Operations, Process &',
+    titleAccent: 'Systems Engineering.',
+    intro:
+      'Bridging the physical factory floor and digital intelligence: dairy science, cold chain rigor, IoT sensor telemetry, and automated quality logging.',
+    filters: { all: 'All Disciplines', dairy: 'Dairy Operations', tech: 'Systems & IoT' },
+    mlKicker: 'CROSS-DISCIPLINARY INNOVATION',
+    mlTitle: 'Milk Quality Grade Prediction via Machine Learning',
+    mlBadge: 'Random Forest & XGBoost',
+    mlDesc:
+      'Trained predictive ML models on 7 core laboratory parameters: Fat, SNF, Density, Added Water, Freezing Point, Protein, and Lactose. The system provides real-time grade classification for incoming raw milk batches—allowing operators to route premium lots directly to high-margin cheese vats while rejecting substandard milk before offloading.',
+    mlStats: [
+      { label: 'PARAMETERS', value: '7 Core Tests', accent: 'text-emerald-300' },
+      { label: 'MODEL ARCHITECTURE', value: 'RF / XGBoost', accent: 'text-white' },
+      { label: 'PREDICTION SPEED', value: '< 200 ms', accent: 'text-white' },
+      { label: 'DEPLOYMENT', value: 'Dashboard Live', accent: 'text-amber-300' },
+    ],
+    linkImpact: 'Explore Live Production Impact & Telemetry',
+    linkContact: 'Discuss Technical Requirements',
+  },
+  id: {
+    kicker: 'KAPABILITAS TEKNIS & OPERASIONAL',
+    titleLead: 'Operasional, Proses &',
+    titleAccent: 'Rekayasa Sistem.',
+    intro:
+      'Menjembatani lantai pabrik fisik dan kecerdasan digital: ilmu susu, ketelitian rantai dingin, telemetri sensor IoT, dan pencatatan mutu otomatis.',
+    filters: { all: 'Semua Disiplin', dairy: 'Operasional Susu', tech: 'Sistem & IoT' },
+    mlKicker: 'INOVASI LINTAS DISIPLIN',
+    mlTitle: 'Prediksi Grade Mutu Susu dengan Machine Learning',
+    mlBadge: 'Random Forest & XGBoost',
+    mlDesc:
+      'Melatih model ML prediktif pada 7 parameter laboratorium inti: Fat, SNF, Densitas, Air Tambahan, Titik Beku, Protein, dan Laktosa. Sistem memberikan klasifikasi grade real-time untuk batch susu segar yang masuk—memungkinkan operator mengarahkan lot premium langsung ke cheese vat bermargin tinggi sekaligus menolak susu di bawah standar sebelum dibongkar.',
+    mlStats: [
+      { label: 'PARAMETER', value: '7 Uji Inti', accent: 'text-emerald-300' },
+      { label: 'ARSITEKTUR MODEL', value: 'RF / XGBoost', accent: 'text-white' },
+      { label: 'KECEPATAN PREDIKSI', value: '< 200 ms', accent: 'text-white' },
+      { label: 'DEPLOYMENT', value: 'Dashboard Live', accent: 'text-amber-300' },
+    ],
+    linkImpact: 'Jelajahi Dampak Produksi & Telemetri Langsung',
+    linkContact: 'Diskusikan Kebutuhan Teknis',
+  },
+};
 
 export default function SkillsPage() {
   const [activeTab, setActiveTab] = useState<'all' | 'dairy' | 'tech'>('all');
+  const { lang } = useLanguage();
+  const t = COPY[lang];
+  const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
 
-  const filteredCategories = PORTFOLIO_DATA.skillsData.filter((cat) => {
-    if (activeTab === 'dairy') return cat.title.includes('Dairy');
-    if (activeTab === 'tech') return cat.title.includes('Systems');
-    return true;
-  });
+  // Keep the original index so the factory/CPU icon stays correct when filtered.
+  const allCategories = data.skillsData.map((category, index) => ({ category, index }));
+  const filteredCategories = allCategories.filter(({ index }) =>
+    activeTab === 'all' ? true : activeTab === 'dairy' ? index === 0 : index === 1
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-      
+
       {/* 1. Page Header */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
           <Layers className="w-3.5 h-3.5" />
-          <span>TECHNICAL & OPERATIONAL CAPABILITIES</span>
+          <span>{t.kicker}</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111827]">
-          Operations, Process & <span className="text-[#164E3A]">Systems Engineering.</span>
+          {t.titleLead} <span className="text-[#164E3A]">{t.titleAccent}</span>
         </h1>
         <p className="text-lg text-[#4B5563] leading-relaxed">
-          Bridging the physical factory floor and digital intelligence: dairy science, cold chain rigor, IoT sensor telemetry, and automated quality logging.
+          {t.intro}
         </p>
 
-        {/* Filter Controls (Allowed functional segmented control) */}
+        {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white border border-[#111827]/10 rounded-xl max-w-full sm:max-w-fit mt-4">
-          <button
-            onClick={() => setActiveTab('all')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
-              activeTab === 'all'
-                ? 'bg-[#164E3A] text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            All Disciplines
-          </button>
-          <button
-            onClick={() => setActiveTab('dairy')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
-              activeTab === 'dairy'
-                ? 'bg-[#164E3A] text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            Dairy Operations
-          </button>
-          <button
-            onClick={() => setActiveTab('tech')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
-              activeTab === 'tech'
-                ? 'bg-[#164E3A] text-white shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            Systems & IoT
-          </button>
+          {(['all', 'dairy', 'tech'] as const).map((key) => (
+            <button
+              key={key}
+              onClick={() => setActiveTab(key)}
+              className={`px-4 py-2 text-xs font-semibold rounded-lg transition-all ${
+                activeTab === key
+                  ? 'bg-[#164E3A] text-white shadow-sm'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              {t.filters[key]}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* 2. Skills Grid */}
       <div className="space-y-14">
-        {filteredCategories.map((category) => (
+        {filteredCategories.map(({ category, index: categoryIndex }) => (
           <div key={category.title} className="space-y-6">
             <div className="border-b border-[#111827]/10 pb-4">
               <div className="flex items-center gap-2">
-                {category.title.includes('Dairy') ? (
+                {categoryIndex === 0 ? (
                   <Factory className="w-5 h-5 text-[#164E3A]" />
                 ) : (
                   <Cpu className="w-5 h-5 text-[#164E3A]" />
@@ -118,38 +151,28 @@ export default function SkillsPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
           <div>
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-              CROSS-DISCIPLINARY INNOVATION
+              {t.mlKicker}
             </span>
             <h3 className="text-2xl font-bold text-white mt-1">
-              Milk Quality Grade Prediction via Machine Learning
+              {t.mlTitle}
             </h3>
           </div>
           <span className="text-xs font-mono px-3 py-1 rounded bg-white/10 text-gray-300 border border-white/10 self-start sm:self-auto">
-            Random Forest & XGBoost
+            {t.mlBadge}
           </span>
         </div>
 
         <p className="text-sm text-gray-300 leading-relaxed max-w-3xl">
-          Trained predictive ML models on 7 core laboratory parameters: Fat, SNF, Density, Added Water, Freezing Point, Protein, and Lactose. The system provides real-time grade classification for incoming raw milk batches—allowing operators to route premium lots directly to high-margin cheese vats while rejecting substandard milk before offloading.
+          {t.mlDesc}
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <span className="text-[10px] font-mono text-gray-400 uppercase block">Parameters</span>
-            <span className="text-base font-bold font-mono text-emerald-300">7 Core Tests</span>
-          </div>
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <span className="text-[10px] font-mono text-gray-400 uppercase block">Model Architecture</span>
-            <span className="text-base font-bold font-mono text-white">RF / XGBoost</span>
-          </div>
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <span className="text-[10px] font-mono text-gray-400 uppercase block">Prediction Speed</span>
-            <span className="text-base font-bold font-mono text-white">&lt; 200 ms</span>
-          </div>
-          <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-            <span className="text-[10px] font-mono text-gray-400 uppercase block">Deployment</span>
-            <span className="text-base font-bold font-mono text-amber-300">Dashboard Live</span>
-          </div>
+          {t.mlStats.map((stat) => (
+            <div key={stat.label} className="p-3 rounded-xl bg-white/5 border border-white/10">
+              <span className="text-[10px] font-mono text-gray-400 uppercase block">{stat.label}</span>
+              <span className={`text-base font-bold font-mono ${stat.accent}`}>{stat.value}</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -159,7 +182,7 @@ export default function SkillsPage() {
           href="/impact"
           className="inline-flex items-center gap-2 text-sm font-bold text-[#164E3A] hover:text-[#11382A]"
         >
-          <span>Explore Live Production Impact & Telemetry</span>
+          <span>{t.linkImpact}</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
 
@@ -167,7 +190,7 @@ export default function SkillsPage() {
           href="/contact"
           className="px-5 py-2.5 text-xs font-semibold text-white bg-[#164E3A] rounded-lg hover:bg-[#11382A] transition-colors"
         >
-          Discuss Technical Requirements
+          {t.linkContact}
         </Link>
       </div>
 

@@ -4,9 +4,142 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Activity, Code2, ArrowRight, ClipboardCheck } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/lib/data';
-import { calculateCheeseYield, calculateRejectRate, validateMilkQuality } from '@/lib/metrics';
+import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
+import { calculateCheeseYield, validateMilkQuality } from '@/lib/metrics';
+import { useLanguage } from '@/components/LanguageProvider';
+
+const COPY = {
+  en: {
+    kicker: 'PRODUCTION FLOOR IMPACT · MEASURED DATA',
+    titleLead: 'Production impact &',
+    titleAccent: 'operational metrics.',
+    intro:
+      'Real output, reject rates, and raw milk trends—grounded in production logs, with estimates labeled where a figure is derived rather than logged.',
+    metrics: [
+      {
+        label: 'TOTAL MILK PROCESSED',
+        value: '≈1.05M L',
+        note: 'RSI 52,378 L logged + Mitrayasa ≈1.0M L, ramped to 50K L/week over the last 3 months',
+        color: 'text-[#111827]',
+      },
+      {
+        label: 'DEFECT REJECT RATE',
+        value: '0.35%',
+        note: 'Cup 130ml & bottle line, target < 1.00% · 183 L rejected of 52,378 L (RSI only)',
+        color: 'text-emerald-600',
+      },
+      {
+        label: 'MOZZARELLA PRODUCED',
+        value: '1,670 pcs',
+        note: 'First commercial cheese batches packaged @200g',
+        color: 'text-amber-600',
+      },
+      {
+        label: 'ACTIVE SOPS ON FLOOR',
+        value: '12 SOPs',
+        note: 'Full suite: intake, cheese vat, CIP, distribution',
+        color: 'text-[#164E3A]',
+      },
+    ],
+    toolKicker: 'INTERACTIVE TOOL',
+    toolBadge: 'REACT LOGIC · CLIENT-SIDE',
+    toolTitle: 'Floor Quality & Cheese Yield Verification',
+    toolDesc: 'Test raw milk batch inputs to simulate curd yield percentage and laboratory grade classification.',
+    fields: {
+      milk: 'Raw Milk Volume (L)',
+      cheese: 'Mozzarella Curd Output (Kg)',
+      fat: 'Fat Content (%)',
+      snf: 'SNF Content (%)',
+      note: 'Use a dot for decimals (e.g. 4.20% fat, 8.35% SNF) to match lab log formatting.',
+      alcohol: 'Alcohol Coagulation Test Passed (No acidity clot)',
+    },
+    outcome: 'CALCULATED OUTCOME',
+    yieldLabel: 'Curd Yield Percentage:',
+    gradeLabel: 'Quality Classification:',
+    statusLabel: 'Intake Status:',
+    accepted: 'Accepted for Processing',
+    rejected: 'Batch Rejected',
+    qcKicker: 'FIELD QC · DOCUMENTED DEVIATIONS',
+    qcTitle: 'Quality Control & Troubleshooting Log',
+    qcDesc:
+      'Selected closed cases from the production logbook: what failed, why, what was done, and the SOP that changed.',
+    issue: 'ISSUE',
+    rootCause: 'Root cause',
+    action: 'Action',
+    result: 'Result',
+    sopChange: 'SOP CHANGE',
+    linkAchievements: 'Read Documented Achievements & Case Studies',
+    linkContact: 'Discuss Operational Scale',
+  },
+  id: {
+    kicker: 'DAMPAK LANTAI PRODUKSI · DATA TERUKUR',
+    titleLead: 'Dampak produksi &',
+    titleAccent: 'metrik operasional.',
+    intro:
+      'Output nyata, tingkat reject, dan tren susu segar—berpijak pada log produksi, dengan estimasi diberi label bila angka merupakan turunan, bukan catatan langsung.',
+    metrics: [
+      {
+        label: 'TOTAL SUSU DIPROSES',
+        value: '≈1,05M L',
+        note: 'RSI 52.378 L tercatat + Mitrayasa ≈1,0M L, naik ke 50K L/minggu selama 3 bulan terakhir',
+        color: 'text-[#111827]',
+      },
+      {
+        label: 'TINGKAT REJECT DEFECT',
+        value: '0,35%',
+        note: 'Lini cup 130ml & botol, target < 1,00% · 183 L ditolak dari 52.378 L (RSI saja)',
+        color: 'text-emerald-600',
+      },
+      {
+        label: 'MOZZARELLA DIPRODUKSI',
+        value: '1.670 pcs',
+        note: 'Batch keju komersial pertama dikemas @200g',
+        color: 'text-amber-600',
+      },
+      {
+        label: 'SOP AKTIF DI LANTAI',
+        value: '12 SOP',
+        note: 'Suite lengkap: intake, cheese vat, CIP, distribusi',
+        color: 'text-[#164E3A]',
+      },
+    ],
+    toolKicker: 'ALAT INTERAKTIF',
+    toolBadge: 'LOGIKA REACT · SISI KLIEN',
+    toolTitle: 'Verifikasi Mutu Lantai & Yield Keju',
+    toolDesc: 'Uji input batch susu segar untuk menyimulasikan persentase curd yield dan klasifikasi grade laboratorium.',
+    fields: {
+      milk: 'Volume Susu Segar (L)',
+      cheese: 'Output Curd Mozzarella (Kg)',
+      fat: 'Kandungan Fat (%)',
+      snf: 'Kandungan SNF (%)',
+      note: 'Gunakan titik untuk desimal (mis. 4.20% fat, 8.35% SNF) sesuai format log lab.',
+      alcohol: 'Lolos Uji Koagulasi Alkohol (Tidak ada gumpalan asam)',
+    },
+    outcome: 'HASIL PERHITUNGAN',
+    yieldLabel: 'Persentase Curd Yield:',
+    gradeLabel: 'Klasifikasi Mutu:',
+    statusLabel: 'Status Intake:',
+    accepted: 'Diterima untuk Diproses',
+    rejected: 'Batch Ditolak',
+    qcKicker: 'QC LAPANGAN · DEVIASI TERDOKUMENTASI',
+    qcTitle: 'Log Kendali Mutu & Troubleshooting',
+    qcDesc:
+      'Kasus tertutup pilihan dari logbook produksi: apa yang gagal, mengapa, apa yang dilakukan, dan SOP yang berubah.',
+    issue: 'MASALAH',
+    rootCause: 'Akar masalah',
+    action: 'Tindakan',
+    result: 'Hasil',
+    sopChange: 'PERUBAHAN SOP',
+    linkAchievements: 'Baca Pencapaian & Studi Kasus Terdokumentasi',
+    linkContact: 'Diskusikan Skala Operasional',
+  },
+};
 
 export default function ImpactPage() {
+  const { lang } = useLanguage();
+  const t = COPY[lang];
+  const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+
   // Interactive floor simulation state
   const [simMilk, setSimMilk] = useState<number>(500);
   const [simCheese, setSimCheese] = useState<number>(42.2);
@@ -15,76 +148,51 @@ export default function ImpactPage() {
   const [alcoholPass, setAlcoholPass] = useState<boolean>(true);
 
   const calculatedYield = calculateCheeseYield(simMilk, simCheese);
-  const qualityEvaluation = validateMilkQuality(simFat, simSnf, alcoholPass);
+  const qualityEvaluation = validateMilkQuality(simFat, simSnf, alcoholPass, lang);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-      
+
       {/* 1. Page Header */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
           <Activity className="w-3.5 h-3.5" />
-          <span>PRODUCTION FLOOR IMPACT · MEASURED DATA</span>
+          <span>{t.kicker}</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111827]">
-          Production impact & <span className="text-[#164E3A]">operational metrics.</span>
+          {t.titleLead} <span className="text-[#164E3A]">{t.titleAccent}</span>
         </h1>
         <p className="text-lg text-[#4B5563] leading-relaxed">
-          Real output, reject rates, and raw milk trends—grounded in production logs, with estimates labeled where a figure is derived rather than logged.
+          {t.intro}
         </p>
       </div>
 
       {/* 2. Top Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="card-surface p-6 rounded-2xl space-y-2 border-t-4 border-t-[#164E3A]">
-          <span className="text-xs font-mono font-bold uppercase text-gray-400">
-            TOTAL MILK PROCESSED
-          </span>
-          <div className="text-3xl font-extrabold font-mono text-[#111827] tabular-nums">
-            ≈1.05M L
+        {t.metrics.map((metric, index) => (
+          <div
+            key={metric.label}
+            className={`card-surface p-6 rounded-2xl space-y-2 border-t-4 ${
+              index === 0
+                ? 'border-t-[#164E3A]'
+                : index === 1
+                  ? 'border-t-emerald-600'
+                  : index === 2
+                    ? 'border-t-amber-500'
+                    : 'border-t-[#164E3A]'
+            }`}
+          >
+            <span className="text-xs font-mono font-bold uppercase text-gray-400">
+              {metric.label}
+            </span>
+            <div className={`text-3xl font-extrabold font-mono tabular-nums ${metric.color}`}>
+              {metric.value}
+            </div>
+            <p className="text-xs text-[#6B7280]">
+              {metric.note}
+            </p>
           </div>
-          <p className="text-xs text-[#6B7280]">
-            RSI 52,378 L logged + Mitrayasa ≈1.0M L, ramped to 50K L/week over the last 3 months
-          </p>
-        </div>
-
-        <div className="card-surface p-6 rounded-2xl space-y-2 border-t-4 border-t-emerald-600">
-          <span className="text-xs font-mono font-bold uppercase text-gray-400">
-            DEFECT REJECT RATE
-          </span>
-          <div className="text-3xl font-extrabold font-mono text-emerald-600 tabular-nums">
-            0.35%
-          </div>
-          <p className="text-xs text-[#6B7280]">
-            Cup 130ml & bottle line, target &lt; 1.00%
-            <br />
-            183 L rejected of 52,378 L (RSI only)
-          </p>
-        </div>
-
-        <div className="card-surface p-6 rounded-2xl space-y-2 border-t-4 border-t-amber-500">
-          <span className="text-xs font-mono font-bold uppercase text-gray-400">
-            MOZZARELLA PRODUCED
-          </span>
-          <div className="text-3xl font-extrabold font-mono text-amber-600 tabular-nums">
-            1,670 pcs
-          </div>
-          <p className="text-xs text-[#6B7280]">
-            First commercial cheese batches packaged @200g
-          </p>
-        </div>
-
-        <div className="card-surface p-6 rounded-2xl space-y-2 border-t-4 border-t-[#164E3A]">
-          <span className="text-xs font-mono font-bold uppercase text-gray-400">
-            ACTIVE SOPS ON FLOOR
-          </span>
-          <div className="text-3xl font-extrabold font-mono text-[#164E3A] tabular-nums">
-            12 SOPs
-          </div>
-          <p className="text-xs text-[#6B7280]">
-            Full suite: intake, cheese vat, CIP, distribution
-          </p>
-        </div>
+        ))}
       </div>
 
       {/* 3. Interactive Floor Quality & Yield Calculator */}
@@ -92,18 +200,18 @@ export default function ImpactPage() {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
-              INTERACTIVE TOOL
+              {t.toolKicker}
             </span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#111827]/5 border border-gray-200 text-[10px] font-mono font-semibold text-[#4B5563]">
               <Code2 className="w-3 h-3" />
-              REACT LOGIC · CLIENT-SIDE
+              {t.toolBadge}
             </span>
           </div>
           <h2 className="text-2xl font-bold text-[#111827] mt-1">
-            Floor Quality & Cheese Yield Verification
+            {t.toolTitle}
           </h2>
           <p className="text-sm text-[#4B5563] mt-1">
-            Test raw milk batch inputs to simulate curd yield percentage and laboratory grade classification.
+            {t.toolDesc}
           </p>
         </div>
 
@@ -112,7 +220,7 @@ export default function ImpactPage() {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="text-xs font-bold uppercase text-gray-700 block mb-1">
-                Raw Milk Volume (L)
+                {t.fields.milk}
               </label>
               <input
                 type="number"
@@ -124,7 +232,7 @@ export default function ImpactPage() {
 
             <div>
               <label className="text-xs font-bold uppercase text-gray-700 block mb-1">
-                Mozzarella Curd Output (Kg)
+                {t.fields.cheese}
               </label>
               <input
                 type="number"
@@ -137,7 +245,7 @@ export default function ImpactPage() {
 
             <div>
               <label className="text-xs font-bold uppercase text-gray-700 block mb-1">
-                Fat Content (%)
+                {t.fields.fat}
               </label>
               <input
                 type="number"
@@ -150,7 +258,7 @@ export default function ImpactPage() {
 
             <div>
               <label className="text-xs font-bold uppercase text-gray-700 block mb-1">
-                SNF Content (%)
+                {t.fields.snf}
               </label>
               <input
                 type="number"
@@ -162,7 +270,7 @@ export default function ImpactPage() {
             </div>
 
             <p className="sm:col-span-2 text-[11px] text-gray-500">
-              Use a dot for decimals (e.g. 4.20% fat, 8.35% SNF) to match lab log formatting.
+              {t.fields.note}
             </p>
 
             <div className="sm:col-span-2 flex items-center gap-3 pt-1">
@@ -173,7 +281,7 @@ export default function ImpactPage() {
                   onChange={(e) => setAlcoholPass(e.target.checked)}
                   className="w-4 h-4 text-[#164E3A] rounded border-gray-300 focus:ring-[#164E3A]"
                 />
-                <span>Alcohol Coagulation Test Passed (No acidity clot)</span>
+                <span>{t.fields.alcohol}</span>
               </label>
             </div>
           </div>
@@ -181,11 +289,11 @@ export default function ImpactPage() {
           {/* Result Card */}
           <div className="lg:col-span-5 card-midnight p-6 rounded-2xl text-white space-y-4">
             <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 block font-semibold">
-              CALCULATED OUTCOME
+              {t.outcome}
             </span>
 
             <div className="flex items-baseline justify-between pb-3 border-b border-white/10">
-              <span className="text-sm text-gray-300">Curd Yield Percentage:</span>
+              <span className="text-sm text-gray-300">{t.yieldLabel}</span>
               <span className="text-3xl font-mono font-extrabold text-amber-400 tabular-nums">
                 {calculatedYield}%
               </span>
@@ -193,7 +301,7 @@ export default function ImpactPage() {
 
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-gray-400">Quality Classification:</span>
+                <span className="text-gray-400">{t.gradeLabel}</span>
                 <span className={`font-mono font-bold px-2 py-0.5 rounded ${
                   qualityEvaluation.grade === 'Tier 1'
                     ? 'bg-emerald-500/20 text-emerald-300'
@@ -206,9 +314,9 @@ export default function ImpactPage() {
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-gray-400">Intake Status:</span>
+                <span className="text-gray-400">{t.statusLabel}</span>
                 <span className="font-semibold text-white">
-                  {qualityEvaluation.passed ? 'Accepted for Processing' : 'Batch Rejected'}
+                  {qualityEvaluation.passed ? t.accepted : t.rejected}
                 </span>
               </div>
             </div>
@@ -225,18 +333,18 @@ export default function ImpactPage() {
         <div className="border-b border-[#111827]/10 pb-4">
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
             <ClipboardCheck className="w-4 h-4" />
-            <span>FIELD QC · DOCUMENTED DEVIATIONS</span>
+            <span>{t.qcKicker}</span>
           </div>
           <h2 className="text-2xl font-bold text-[#111827] mt-1">
-            Quality Control &amp; Troubleshooting Log
+            {t.qcTitle}
           </h2>
           <p className="text-sm text-[#4B5563]">
-            Selected closed cases from the production logbook: what failed, why, what was done, and the SOP that changed.
+            {t.qcDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PORTFOLIO_DATA.qcCaseFiles.map((entry) => (
+          {data.qcCaseFiles.map((entry) => (
             <div
               key={entry.id}
               className="card-surface p-6 rounded-2xl space-y-4 border border-gray-200 hover:border-[#164E3A]/40 transition-all"
@@ -252,7 +360,7 @@ export default function ImpactPage() {
 
               <div className="space-y-1">
                 <span className="text-[10px] font-mono uppercase font-bold text-gray-400 tracking-wider block">
-                  ISSUE
+                  {t.issue}
                 </span>
                 <p className="text-sm font-semibold text-[#111827] leading-relaxed">
                   {entry.issue}
@@ -262,19 +370,19 @@ export default function ImpactPage() {
               <dl className="space-y-2.5 text-xs">
                 <div>
                   <dt className="font-mono uppercase font-bold text-gray-400 tracking-wider text-[10px]">
-                    Root cause
+                    {t.rootCause}
                   </dt>
                   <dd className="text-[#4B5563] leading-relaxed">{entry.rootCause}</dd>
                 </div>
                 <div>
                   <dt className="font-mono uppercase font-bold text-gray-400 tracking-wider text-[10px]">
-                    Action
+                    {t.action}
                   </dt>
                   <dd className="text-[#4B5563] leading-relaxed">{entry.action}</dd>
                 </div>
                 <div>
                   <dt className="font-mono uppercase font-bold text-gray-400 tracking-wider text-[10px]">
-                    Result
+                    {t.result}
                   </dt>
                   <dd className="text-[#111827] font-medium leading-relaxed">{entry.result}</dd>
                 </div>
@@ -282,7 +390,7 @@ export default function ImpactPage() {
 
               <div className="pt-3 border-t border-gray-100 space-y-1">
                 <span className="text-[10px] font-mono uppercase font-bold text-[#164E3A] tracking-wider block">
-                  SOP CHANGE
+                  {t.sopChange}
                 </span>
                 <p className="text-xs text-[#4B5563] leading-relaxed">{entry.sopChange}</p>
               </div>
@@ -297,7 +405,7 @@ export default function ImpactPage() {
           href="/achievements"
           className="inline-flex items-center gap-2 -mx-3 px-3 py-2 rounded-lg text-sm font-bold text-[#164E3A] border border-transparent hover:text-[#11382A] hover:bg-emerald-50 hover:border-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164E3A]/40 transition-colors"
         >
-          <span>Read Documented Achievements & Case Studies</span>
+          <span>{t.linkAchievements}</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
 
@@ -305,7 +413,7 @@ export default function ImpactPage() {
           href="/contact"
           className="px-5 py-2.5 text-xs font-semibold text-white bg-[#164E3A] rounded-lg hover:bg-[#11382A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164E3A]/40 focus-visible:ring-offset-2 transition-colors"
         >
-          Discuss Operational Scale
+          {t.linkContact}
         </Link>
       </div>
 

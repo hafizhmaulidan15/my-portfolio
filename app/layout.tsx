@@ -4,6 +4,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import DevErrorGuard from '@/components/DevErrorGuard';
+import { LanguageProvider } from '@/components/LanguageProvider';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -27,14 +28,14 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   keywords: [
     'dairy manufacturing',
-    'production operations',
-    'food safety',
     'quality control',
-    'SOP',
+    'CIP sanitation',
+    'agribusiness management',
+    'Australia WHV 462',
+    'New Zealand dairy',
     'cold chain',
-    'raw milk',
     'cheese production',
-    'machine learning',
+    'raw milk testing',
   ],
   robots: {
     index: true,
@@ -81,7 +82,10 @@ const personSchema = {
     addressRegion: 'West Java',
     addressCountry: 'ID',
   },
-  sameAs: ['https://www.linkedin.com/in/hafizhmaulidan/'],
+  sameAs: [
+    'https://www.linkedin.com/in/hafizhmaulidan/',
+    'https://github.com/hafizh-maulidan15',
+  ],
   knowsAbout: [
     'Dairy manufacturing',
     'Production planning',
@@ -91,6 +95,9 @@ const personSchema = {
     'Cold chain logistics',
     'Machine learning',
     'Data engineering',
+    'CIP sanitation',
+    'Raw milk quality control',
+    'Agribusiness management',
   ],
 };
 
@@ -107,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${plusJakartaSans.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-cream-dot text-[#111827] min-h-screen flex flex-col antialiased selection:bg-[#164E3A] selection:text-white" suppressHydrationWarning>
         <script
           type="application/ld+json"
@@ -117,12 +124,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
-        <DevErrorGuard />
-        <Navbar />
-        <div className="flex-1">
-          {children}
-        </div>
-        <Footer />
+        <LanguageProvider>
+          <DevErrorGuard />
+          <Navbar />
+          <div className="flex-1">
+            {children}
+          </div>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,37 +1,71 @@
+'use client';
+
 import Link from 'next/link';
 import { Award, CheckCircle2, FileText, ArrowRight } from 'lucide-react';
 import { PORTFOLIO_DATA } from '@/lib/data';
-import { pageMetadata } from '@/lib/seo';
+import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
+import { useLanguage } from '@/components/LanguageProvider';
 
-export const metadata = pageMetadata({
-  title: 'Achievements | Muhammad Hafizh Maulidan',
-  description: 'Documented operational wins, production records, and standardized SOP architectures.',
-  path: '/achievements',
-});
+const COPY = {
+  en: {
+    kicker: 'PROVEN WINS · MEASURED OUTCOMES',
+    titleLead: 'Achievements &',
+    titleAccent: 'operational milestones.',
+    intro:
+      'Record professional wins, metrics improved, and impact delivered on the factory floor. Grounded in standardized procedures and documented batch outcomes.',
+    reference: 'Reference',
+    verified: 'Verified Outcome',
+    closingTitle: 'Standardization as Competitive Advantage',
+    closingText:
+      'At Rumah Susu Indonesia, achievements are not one-off heroic efforts. Every breakthrough is codified into an SOP, reviewed with operators, and embedded in permanent production report templates—ensuring consistency and quality long after the initial rollout.',
+    linkContact: 'Get in Touch for Operations Roles',
+    linkExperience: 'Review Career Timeline',
+  },
+  id: {
+    kicker: 'KEMENANGAN TERBUKTI · HASIL TERUKUR',
+    titleLead: 'Pencapaian &',
+    titleAccent: 'tonggak operasional.',
+    intro:
+      'Mencatat kemenangan profesional, metrik yang meningkat, dan dampak yang dihadirkan di lantai pabrik. Berpijak pada prosedur terstandar dan hasil batch terdokumentasi.',
+    reference: 'Referensi',
+    verified: 'Hasil Terverifikasi',
+    closingTitle: 'Standardisasi sebagai Keunggulan Kompetitif',
+    closingText:
+      'Di Rumah Susu Indonesia, pencapaian bukan upaya heroik sekali jalan. Setiap terobosan dikodifikasikan ke dalam SOP, ditinjau bersama operator, dan ditanamkan dalam template laporan produksi permanen—memastikan konsistensi dan mutu jauh setelah peluncuran awal.',
+    linkContact: 'Hubungi untuk Peran Operasional',
+    linkExperience: 'Tinjau Linimasa Karier',
+  },
+};
 
 export default function AchievementsPage() {
+  const { lang } = useLanguage();
+  const t = COPY[lang];
+  const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-      
+
       {/* 1. Header */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
           <Award className="w-3.5 h-3.5" />
-          <span>PROVEN WINS · MEASURED OUTCOMES</span>
+          <span>{t.kicker}</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111827]">
-          Achievements & <span className="text-[#164E3A]">operational milestones.</span>
+          {t.titleLead} <span className="text-[#164E3A]">{t.titleAccent}</span>
         </h1>
         <p className="text-lg text-[#4B5563] leading-relaxed">
-          Record professional wins, metrics improved, and impact delivered on the factory floor. Grounded in standardized procedures and documented batch outcomes.
+          {t.intro}
         </p>
       </div>
 
       {/* 2. Case Studies List */}
       <div className="space-y-8">
-        {PORTFOLIO_DATA.achievements.map((item, idx) => {
-          const verifiedOutcome = item.points?.find((p) => p.label === 'Verified Outcome');
-          const keyPoints = item.points?.filter((p) => p.label !== 'Verified Outcome') ?? [];
+        {data.achievements.map((item, idx) => {
+          // The verified outcome is always the last point, in both languages.
+          const points = item.points ?? [];
+          const verifiedOutcome = points[points.length - 1];
+          const keyPoints = points.slice(0, -1);
 
           return (
             <div
@@ -54,7 +88,7 @@ export default function AchievementsPage() {
 
                 <div className="flex items-center gap-2 text-xs font-mono text-gray-500">
                   <FileText className="w-3.5 h-3.5 text-[#164E3A]" />
-                  <span>Reference: {item.sopRef}</span>
+                  <span>{t.reference}: {item.sopRef}</span>
                 </div>
               </div>
 
@@ -81,7 +115,7 @@ export default function AchievementsPage() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     <div className="space-y-0.5">
                       <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-[#164E3A] block">
-                        Verified Outcome
+                        {t.verified}
                       </span>
                       <p className="text-sm font-semibold text-[#111827] leading-relaxed">
                         {verifiedOutcome.description}
@@ -98,10 +132,10 @@ export default function AchievementsPage() {
       {/* 3. Standards & Architecture Note */}
       <div className="card-midnight rounded-3xl p-8 sm:p-10 text-white space-y-4">
         <h3 className="text-2xl font-bold">
-          Standardization as Competitive Advantage
+          {t.closingTitle}
         </h3>
         <p className="text-sm text-gray-300 leading-relaxed max-w-3xl">
-          At Rumah Susu Indonesia, achievements are not one-off heroic efforts. Every breakthrough is codified into an SOP, reviewed with operators, and embedded in permanent production report templates—ensuring consistency and quality long after the initial rollout.
+          {t.closingText}
         </p>
       </div>
 
@@ -111,7 +145,7 @@ export default function AchievementsPage() {
           href="/contact"
           className="inline-flex items-center gap-2 text-sm font-bold text-[#164E3A] hover:text-[#11382A]"
         >
-          <span>Get in Touch for Operations Roles</span>
+          <span>{t.linkContact}</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
 
@@ -119,7 +153,7 @@ export default function AchievementsPage() {
           href="/experience"
           className="inline-flex items-center gap-2 text-sm font-bold text-[#111827] hover:text-[#164E3A]"
         >
-          <span>Review Career Timeline</span>
+          <span>{t.linkExperience}</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

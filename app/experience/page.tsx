@@ -1,29 +1,103 @@
-import Link from 'next/link';
-import { Briefcase, Calendar, MapPin, Award, CheckCircle2, ChevronRight, BookOpen, Clock, ShieldCheck, ArrowRight, Cpu } from 'lucide-react';
-import { PORTFOLIO_DATA } from '@/lib/data';
-import { pageMetadata } from '@/lib/seo';
+'use client';
 
-export const metadata = pageMetadata({
-  title: 'Experience | Muhammad Hafizh Maulidan',
-  description: 'Career journey, dairy plant leadership, raw milk quality analytics, IoT deployments, and leadership decision journal.',
-  path: '/experience',
-});
+import Link from 'next/link';
+import {
+  Briefcase,
+  Award,
+  CheckCircle2,
+  ChevronRight,
+  BookOpen,
+  ShieldCheck,
+  ArrowRight,
+  Cpu,
+  MapPin,
+} from 'lucide-react';
+import { PORTFOLIO_DATA } from '@/lib/data';
+import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
+import { useLanguage } from '@/components/LanguageProvider';
+
+const COPY = {
+  en: {
+    kicker: 'CAREER TRACK · OPERATIONS TO SYSTEMS',
+    titleLead: 'From line to lab,',
+    titleAccent: 'built to scale.',
+    intro:
+      'Ground-up factory commissioning, technical leadership, IoT industrial telemetry, and automated quality logging.',
+    timelineTitle: 'Professional Timeline',
+    timelineDesc: 'Roles held with documented KPIs and operational deliverables.',
+    at: 'at',
+    roleOverview: 'ROLE OVERVIEW',
+    keyResponsibilities: 'Key Responsibilities',
+    achievements: 'Achievements',
+    scope: 'Scope:',
+    certKicker: 'VERIFICATION, NOT VANITY',
+    certTitle: 'Certified Credentials',
+    certDesc:
+      'Kept deliberately narrow: food safety, dairy quality, and the technical systems behind the floor.',
+    credentialIssued: 'Credential issued',
+    projectsKicker: 'SYSTEMS BUILT OUTSIDE THE LINE',
+    projectsTitle: 'Selected Engineering Projects',
+    projectsDesc: 'Hands-on IoT and data work behind the digital tooling used on the floor.',
+    journalKicker: 'LEADERSHIP JOURNAL · DOCUMENTED DECISIONS',
+    journalTitle: 'Decisions That Moved Production',
+    journalDesc: 'Real floor decisions: problem, action taken, and operational reflection.',
+    keyDecision: 'KEY DECISION',
+    actionPlan: 'ACTION PLAN',
+    reflection: 'OPERATIONAL REFLECTION',
+    linkSkills: 'Explore Dairy & Technical Skills Matrix',
+    linkImpact: 'View Production Impact & Live Metrics',
+  },
+  id: {
+    kicker: 'JALUR KARIER · OPERASIONAL KE SISTEM',
+    titleLead: 'Dari lini ke laboratorium,',
+    titleAccent: 'dibangun untuk skala.',
+    intro:
+      'Commissioning pabrik dari nol, kepemimpinan teknis, telemetri industri IoT, dan pencatatan mutu otomatis.',
+    timelineTitle: 'Linimasa Profesional',
+    timelineDesc: 'Peran yang dijalankan dengan KPI terdokumentasi dan hasil operasional yang terukur.',
+    at: 'di',
+    roleOverview: 'RINGKASAN PERAN',
+    keyResponsibilities: 'Tanggung Jawab Utama',
+    achievements: 'Pencapaian',
+    scope: 'Cakupan:',
+    certKicker: 'VERIFIKASI, BUKAN PAMER',
+    certTitle: 'Kredensial Tersertifikasi',
+    certDesc:
+      'Sengaja dijaga sempit: keamanan pangan, mutu susu, dan sistem teknis di balik lantai produksi.',
+    credentialIssued: 'Kredensial diterbitkan',
+    projectsKicker: 'SISTEM YANG DIBANGUN DI LUAR LINI',
+    projectsTitle: 'Proyek Engineering Pilihan',
+    projectsDesc: 'Kerja IoT dan data langsung di balik alat digital yang digunakan di lantai produksi.',
+    journalKicker: 'JURNAL KEPEMIMPINAN · KEPUTUSAN TERDOKUMENTASI',
+    journalTitle: 'Keputusan yang Menggerakkan Produksi',
+    journalDesc: 'Keputusan nyata di lantai: masalah, tindakan, dan refleksi operasional.',
+    keyDecision: 'KEPUTUSAN UTAMA',
+    actionPlan: 'RENCANA AKSI',
+    reflection: 'REFLEKSI OPERASIONAL',
+    linkSkills: 'Jelajahi Matriks Keahlian Susu & Teknis',
+    linkImpact: 'Lihat Dampak Produksi & Metrik Langsung',
+  },
+};
 
 export default function ExperiencePage() {
+  const { lang } = useLanguage();
+  const t = COPY[lang];
+  const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
-      
+
       {/* 1. Header */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
           <Briefcase className="w-3.5 h-3.5" />
-          <span>CAREER TRACK · OPERATIONS TO SYSTEMS</span>
+          <span>{t.kicker}</span>
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111827]">
-          From line to lab, <span className="text-[#164E3A]">built to scale.</span>
+          {t.titleLead} <span className="text-[#164E3A]">{t.titleAccent}</span>
         </h1>
         <p className="text-lg text-[#4B5563] leading-relaxed">
-          Ground-up factory commissioning, technical leadership, IoT industrial telemetry, and automated quality logging.
+          {t.intro}
         </p>
       </div>
 
@@ -31,15 +105,15 @@ export default function ExperiencePage() {
       <div className="space-y-8">
         <div className="border-b border-[#111827]/10 pb-4">
           <h2 className="text-2xl font-bold text-[#111827]">
-            Professional Timeline
+            {t.timelineTitle}
           </h2>
           <p className="text-sm text-[#4B5563]">
-            Roles held with documented KPIs and operational deliverables.
+            {t.timelineDesc}
           </p>
         </div>
 
         <div className="space-y-8">
-          {PORTFOLIO_DATA.experience.map((item, idx) => (
+          {data.experience.map((item) => (
             <div
               key={item.role + item.period}
               className="card-surface p-7 sm:p-9 rounded-3xl space-y-7 hover:border-[#164E3A]/40 transition-all border border-gray-200/80"
@@ -53,7 +127,7 @@ export default function ExperiencePage() {
                     <span>{item.period}</span>
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111827] mt-1 tracking-tight">
-                    {item.role} <span className="text-gray-400 font-normal text-xl sm:text-2xl">at</span> {item.company}
+                    {item.role} <span className="text-gray-400 font-normal text-xl sm:text-2xl">{t.at}</span> {item.company}
                   </h3>
                   <div className="flex items-center gap-1.5 text-xs text-[#6B7280] mt-1 font-medium">
                     <MapPin className="w-3.5 h-3.5 text-[#164E3A]" />
@@ -82,7 +156,7 @@ export default function ExperiencePage() {
               {/* 1-2 Lines Overview */}
               <div className="p-4 rounded-xl bg-gray-50/80 border border-gray-100">
                 <span className="text-[10px] font-mono uppercase font-bold text-gray-400 tracking-wider block mb-1">
-                  ROLE OVERVIEW
+                  {t.roleOverview}
                 </span>
                 <p className="text-sm sm:text-base text-[#111827] font-medium leading-relaxed">
                   {item.overview}
@@ -91,12 +165,12 @@ export default function ExperiencePage() {
 
               {/* 2-Column Grid: Key Responsibilities & Achievements */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                
+
                 {/* Key Responsibilities */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A] pb-1 border-b border-gray-100">
                     <Briefcase className="w-3.5 h-3.5 text-[#164E3A]" />
-                    <span>Key Responsibilities</span>
+                    <span>{t.keyResponsibilities}</span>
                   </div>
                   <ul className="space-y-2.5 text-sm text-[#4B5563]">
                     {(item.responsibilities || []).map((resp, i) => (
@@ -112,7 +186,7 @@ export default function ExperiencePage() {
                 <div className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] border border-[#164E3A]/20 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A] pb-1 border-b border-[#164E3A]/10">
                     <Award className="w-4 h-4 text-[#164E3A]" />
-                    <span>Achievements</span>
+                    <span>{t.achievements}</span>
                   </div>
                   <ul className="space-y-2.5 text-sm text-[#111827]">
                     {(item.achievements || []).map((ach, i) => (
@@ -129,7 +203,7 @@ export default function ExperiencePage() {
               {/* Competencies */}
               <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-gray-100">
                 <span className="text-xs font-mono uppercase text-gray-400 font-medium mr-1">
-                  Scope:
+                  {t.scope}
                 </span>
                 {item.skills.map((skill) => (
                   <span
@@ -149,18 +223,18 @@ export default function ExperiencePage() {
       <div className="space-y-6">
         <div className="border-b border-[#111827]/10 pb-4">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
-            VERIFICATION, NOT VANITY
+            {t.certKicker}
           </span>
           <h2 className="text-2xl font-bold text-[#111827] mt-1">
-            Certified Credentials
+            {t.certTitle}
           </h2>
           <p className="text-sm text-[#4B5563] mt-2">
-            Kept deliberately narrow: food safety, dairy quality, and the technical systems behind the floor.
+            {t.certDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PORTFOLIO_DATA.certifications.map((cert) => (
+          {data.certifications.map((cert) => (
             <div
               key={cert.title}
               className="card-surface p-5 rounded-xl space-y-2 border border-gray-200"
@@ -178,7 +252,7 @@ export default function ExperiencePage() {
                 {cert.issuer}
               </p>
               <span className="text-[10px] font-mono text-gray-400 block pt-1">
-                {cert.credentialId ? `ID: ${cert.credentialId}` : 'Credential issued'}
+                {cert.credentialId ? `ID: ${cert.credentialId}` : t.credentialIssued}
               </span>
             </div>
           ))}
@@ -190,18 +264,18 @@ export default function ExperiencePage() {
         <div className="border-b border-[#111827]/10 pb-4">
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
             <Cpu className="w-4 h-4" />
-            <span>SYSTEMS BUILT OUTSIDE THE LINE</span>
+            <span>{t.projectsKicker}</span>
           </div>
           <h2 className="text-2xl font-bold text-[#111827] mt-1">
-            Selected Engineering Projects
+            {t.projectsTitle}
           </h2>
           <p className="text-sm text-[#4B5563]">
-            Hands-on IoT and data work behind the digital tooling used on the floor.
+            {t.projectsDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PORTFOLIO_DATA.projects.map((project) => (
+          {data.projects.map((project) => (
             <div
               key={project.id}
               className="card-surface p-6 rounded-2xl space-y-3 border border-gray-200"
@@ -235,18 +309,18 @@ export default function ExperiencePage() {
         <div className="border-b border-[#111827]/10 pb-4">
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
             <BookOpen className="w-4 h-4" />
-            <span>LEADERSHIP JOURNAL · DOCUMENTED DECISIONS</span>
+            <span>{t.journalKicker}</span>
           </div>
           <h2 className="text-2xl font-bold text-[#111827] mt-1">
-            Decisions That Moved Production
+            {t.journalTitle}
           </h2>
           <p className="text-sm text-[#4B5563]">
-            Real floor decisions: problem, action taken, and operational reflection.
+            {t.journalDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PORTFOLIO_DATA.leadershipJournal.map((entry) => (
+          {data.leadershipJournal.map((entry) => (
             <div
               key={entry.id}
               className="card-surface p-7 rounded-2xl space-y-5 hover:border-[#164E3A]/40 transition-all flex flex-col justify-between"
@@ -265,7 +339,7 @@ export default function ExperiencePage() {
 
                 <div className="pt-2 space-y-2">
                   <span className="text-[10px] font-mono uppercase font-bold text-gray-400 tracking-wider block">
-                    KEY DECISION
+                    {t.keyDecision}
                   </span>
                   <p className="text-sm text-[#111827] font-medium leading-relaxed bg-[#FAF8F5] p-3 rounded-lg border border-gray-100">
                     {entry.keyDecision}
@@ -274,7 +348,7 @@ export default function ExperiencePage() {
 
                 <div className="space-y-1.5 pt-1">
                   <span className="text-[10px] font-mono uppercase font-bold text-gray-400 tracking-wider block">
-                    ACTION PLAN
+                    {t.actionPlan}
                   </span>
                   <ul className="space-y-1 text-xs text-[#4B5563]">
                     {entry.actionPlan.map((step, sIdx) => (
@@ -289,7 +363,7 @@ export default function ExperiencePage() {
 
               <div className="pt-4 border-t border-gray-100 space-y-1">
                 <span className="text-[10px] font-mono uppercase font-bold text-[#164E3A] tracking-wider block">
-                  OPERATIONAL REFLECTION
+                  {t.reflection}
                 </span>
                 <p className="text-xs text-[#4B5563] italic leading-relaxed">
                   &ldquo;{entry.reflection}&rdquo;
@@ -306,7 +380,7 @@ export default function ExperiencePage() {
           href="/skills"
           className="inline-flex items-center gap-2 text-sm font-bold text-[#164E3A] hover:text-[#11382A]"
         >
-          <span>Explore Dairy & Technical Skills Matrix</span>
+          <span>{t.linkSkills}</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
 
@@ -314,7 +388,7 @@ export default function ExperiencePage() {
           href="/impact"
           className="inline-flex items-center gap-2 text-sm font-bold text-[#111827] hover:text-[#164E3A]"
         >
-          <span>View Production Impact & Live Metrics</span>
+          <span>{t.linkImpact}</span>
           <ChevronRight className="w-4 h-4" />
         </Link>
       </div>

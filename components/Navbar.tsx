@@ -3,22 +3,49 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Factory, Menu, X, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Factory, Menu, X, ArrowUpRight } from 'lucide-react';
 import LiveClock from './LiveClock';
+import LanguageSwitcher from './LanguageSwitcher';
+import { useLanguage } from './LanguageProvider';
+
+const COPY = {
+  en: {
+    subtitle: 'Dairy Manufacturing · Production & QC',
+    mobility: 'Open to Roles · ID, Australia (WHV 462) & NZ',
+    links: [
+      { href: '/', label: 'Home' },
+      { href: '/about', label: 'About' },
+      { href: '/experience', label: 'Experience' },
+      { href: '/skills', label: 'Skills' },
+      { href: '/impact', label: 'Impact' },
+      { href: '/achievements', label: 'Achievements' },
+      { href: '/contact', label: 'Contact' },
+    ],
+    cta: 'Get in Touch',
+    unit: 'Tasikmalaya Unit',
+  },
+  id: {
+    subtitle: 'Manufaktur Susu · Produksi & Kendali Mutu',
+    mobility: 'Terbuka untuk Peran · ID, Australia (WHV 462) & NZ',
+    links: [
+      { href: '/', label: 'Beranda' },
+      { href: '/about', label: 'Tentang' },
+      { href: '/experience', label: 'Pengalaman' },
+      { href: '/skills', label: 'Keahlian' },
+      { href: '/impact', label: 'Dampak' },
+      { href: '/achievements', label: 'Pencapaian' },
+      { href: '/contact', label: 'Kontak' },
+    ],
+    cta: 'Hubungi Saya',
+    unit: 'Unit Tasikmalaya',
+  },
+};
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/experience', label: 'Experience' },
-    { href: '/skills', label: 'Skills' },
-    { href: '/impact', label: 'Impact' },
-    { href: '/achievements', label: 'Achievements' },
-    { href: '/contact', label: 'Contact' },
-  ];
+  const { lang } = useLanguage();
+  const t = COPY[lang];
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -27,10 +54,20 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#111827]/10 transition-colors">
+      {/* Target mobility strip */}
+      <div className="bg-emerald-50/90 border-b border-emerald-200/60">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-center sm:justify-end gap-2 h-8 text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide text-[#164E3A]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse shrink-0" />
+            <span className="truncate">{t.mobility}</span>
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 sm:gap-8 h-20">
-          
-          {/* Zone 1: Single text element wordmark + icon */}
+        <div className="flex items-center justify-between gap-3 sm:gap-6 h-20">
+
+          {/* Zone 1: wordmark */}
           <Link
             href="/"
             className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 text-left"
@@ -43,14 +80,14 @@ export default function Navbar() {
                 Muhammad Hafizh Maulidan
               </span>
               <span className="truncate text-xs text-[#6B7280] font-medium tracking-normal">
-                Dairy Manufacturing · Production & QC
+                {t.subtitle}
               </span>
             </div>
           </Link>
 
-          {/* Zone 2: 7 concise single-line text navigation links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#4B5563]">
-            {navLinks.map((link) => {
+          {/* Zone 2: navigation */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#4B5563]">
+            {t.links.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
@@ -68,25 +105,27 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Zone 3: Live clock badge & primary CTA */}
-          <div className="hidden sm:flex items-center gap-4 shrink-0">
-            {/* Live WIB Clock badge in penetasan style */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50/80 border border-emerald-200/60 text-xs font-medium text-[#164E3A]">
+          {/* Zone 3: language toggle, live clock & CTA */}
+          <div className="hidden sm:flex items-center gap-2.5 xl:gap-4 shrink-0">
+            <LanguageSwitcher />
+
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50/80 border border-emerald-200/60 text-xs font-medium text-[#164E3A]">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
               <LiveClock showSeconds={true} />
             </div>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#164E3A] rounded-lg hover:bg-[#11382A] transition-all shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 text-xs font-semibold text-white bg-[#164E3A] rounded-lg hover:bg-[#11382A] transition-all shadow-sm whitespace-nowrap"
             >
-              Get in Touch
+              {t.cta}
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {/* Mobile menu toggle */}
           <div className="flex lg:hidden items-center gap-2">
+            <LanguageSwitcher className="sm:hidden" />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none"
@@ -106,11 +145,18 @@ export default function Navbar() {
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
               <LiveClock showSeconds={true} />
             </div>
-            <span className="text-xs text-gray-500 font-medium">Unit Tasikmalaya</span>
+            <span className="text-xs text-gray-500 font-medium">{t.unit}</span>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500">
+              {lang === 'en' ? 'Language' : 'Bahasa'}
+            </span>
+            <LanguageSwitcher />
           </div>
 
           <div className="flex flex-col space-y-1">
-            {navLinks.map((link) => (
+            {t.links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -132,7 +178,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#164E3A] rounded-lg shadow-sm"
             >
-              Get in Touch
+              {t.cta}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>

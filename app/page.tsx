@@ -1,18 +1,73 @@
+'use client';
+
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight, ShieldCheck, Factory, Award, TrendingUp, Sparkles, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Factory, ChevronRight } from 'lucide-react';
 import FloorTelemetryWidget from '@/components/FloorTelemetryWidget';
 import EndorsementSection from '@/components/EndorsementSection';
 import { PORTFOLIO_DATA } from '@/lib/data';
-import { pageMetadata } from '@/lib/seo';
+import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
+import { useLanguage } from '@/components/LanguageProvider';
 
-export const metadata = pageMetadata({
-  title: 'Muhammad Hafizh Maulidan | Dairy Production, Quality & Plant Operations',
-  description:
-    'Head of Unit Production & Operations at Rumah Susu Indonesia and Machine Learning & Data Engineer at Mitrayasa Dairy Natural. Plant leadership, 12 SOPs, raw milk QC, and cold chain across West Java.',
-  path: '/',
-});
+const COPY = {
+  en: {
+    kicker: 'DAIRY MANUFACTURING · PRODUCTION & QUALITY',
+    titleLead: 'Leading operations',
+    titleAccent: 'with clarity.',
+    subheading:
+      "Hands-on dairy manufacturing and quality leader. Heading Rumah Susu Indonesia's processing unit while running floor operations, CIP chemical sanitation, raw milk reception testing, and predictive quality models at Mitrayasa Dairy Natural — from cheese vat processing to multi-city cold chain logistics.",
+    ctaPrimary: 'Start a conversation',
+    ctaSecondary: 'View achievements',
+    kpis: [
+      { value: '1.67K', label: 'PCS PRODUCED', sub: 'Mozzarella units' },
+      { value: '≈1.05M', label: 'L MILK PROCESSED', sub: 'RSI + Mitrayasa combined' },
+      { value: '0.35%', label: 'REJECT RATE', sub: '183 L of 52,378 L' },
+    ],
+    principlesKicker: 'OPERATIONAL METHODOLOGY',
+    principlesTitle: 'Managerial Principles',
+    principlesDesc:
+      'Managing people, process, and product on the factory floor with disciplined accountability.',
+    milestonesKicker: 'PROVEN TRACK RECORD',
+    milestonesTitle: 'Key Production Milestones',
+    milestonesLink: 'Explore all case studies',
+    preFooterTitle: 'Ready to lead, scale, or optimize your operations?',
+    preFooterDesc:
+      'Open to hands-on dairy processing, quality control, and agribusiness roles across Indonesia, regional Australia (Subclass 462 WHV, no sponsorship required), and New Zealand.',
+    preFooterPrimary: 'Get in Touch Directly',
+    preFooterSecondary: 'View Full Experience',
+  },
+  id: {
+    kicker: 'MANUFAKTUR SUSU · PRODUKSI & KENDALI MUTU',
+    titleLead: 'Memimpin operasional',
+    titleAccent: 'dengan terukur.',
+    subheading:
+      'Praktisi dan pemimpin operasional manufaktur susu serta kendali mutu. Memimpin unit pengolahan Rumah Susu Indonesia sekaligus menjalankan operasional lantai produksi, sanitasi kimia CIP, pengujian penerimaan susu segar, dan pemodelan prediksi mutu di Mitrayasa Dairy Natural — mulai dari pengolahan keju hingga logistik rantai dingin antar-kota.',
+    ctaPrimary: 'Mulai percakapan',
+    ctaSecondary: 'Lihat pencapaian',
+    kpis: [
+      { value: '1,67K', label: 'PCS DIPRODUKSI', sub: 'Unit mozzarella' },
+      { value: '≈1,05M', label: 'L SUSU DIPROSES', sub: 'Gabungan RSI + Mitrayasa' },
+      { value: '0,35%', label: 'TINGKAT REJECT', sub: '183 L dari 52.378 L' },
+    ],
+    principlesKicker: 'METODOLOGI OPERASIONAL',
+    principlesTitle: 'Prinsip Manajerial',
+    principlesDesc:
+      'Mengelola manusia, proses, dan produk di lantai pabrik dengan akuntabilitas yang disiplin.',
+    milestonesKicker: 'REKAM JEJAK TERBUKTI',
+    milestonesTitle: 'Tonggak Produksi Utama',
+    milestonesLink: 'Jelajahi semua studi kasus',
+    preFooterTitle: 'Siap memimpin, memperbesar skala, atau mengoptimalkan operasional Anda?',
+    preFooterDesc:
+      'Terbuka untuk peran pengolahan susu, kendali mutu, dan agribisnis di Indonesia, wilayah regional Australia (WHV Subclass 462, tanpa sponsor), maupun Selandia Baru.',
+    preFooterPrimary: 'Hubungi Langsung',
+    preFooterSecondary: 'Lihat Pengalaman Lengkap',
+  },
+};
 
 export default function HomePage() {
+  const { lang } = useLanguage();
+  const t = COPY[lang];
+  const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+
   return (
     <div className="space-y-24 py-8 sm:py-12">
       {/* 1. Hero Section */}
@@ -25,14 +80,14 @@ export default function HomePage() {
             {/* Kicker badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
               <Factory className="w-3.5 h-3.5" />
-              <span>DAIRY MANUFACTURING · PRODUCTION & QUALITY</span>
+              <span>{t.kicker}</span>
             </div>
 
             {/* Display Headline with custom accent */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] leading-[1.08] text-balance">
-              Leading operations{' '}
+              {t.titleLead}{' '}
               <span className="text-[#164E3A] relative inline-block">
-                with clarity.
+                {t.titleAccent}
                 <svg
                   className="absolute left-0 -bottom-1.5 w-full h-2.5 text-amber-500/80 fill-current"
                   viewBox="0 0 200 10"
@@ -45,7 +100,7 @@ export default function HomePage() {
 
             {/* Subheading */}
             <p className="text-lg text-[#4B5563] leading-relaxed max-w-2xl font-normal">
-              Built for scale, grounded in data. Heading Rumah Susu Indonesia&apos;s processing plant while running floor operations, raw milk reception testing, and predictive quality models at Mitrayasa Dairy Natural — SOPs, cheese vat processing, and multi-city cold chain logistics.
+              {t.subheading}
             </p>
 
             {/* Primary Action Buttons */}
@@ -54,7 +109,7 @@ export default function HomePage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#164E3A] rounded-xl hover:bg-[#11382A] transition-all shadow-sm hover:shadow-md"
               >
-                Start a conversation
+                {t.ctaPrimary}
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
 
@@ -62,48 +117,34 @@ export default function HomePage() {
                 href="/achievements"
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#111827] bg-white border border-[#111827]/10 rounded-xl hover:bg-gray-50 transition-all shadow-sm"
               >
-                View achievements
+                {t.ctaSecondary}
                 <ArrowRight className="w-4 h-4 text-[#164E3A]" />
               </Link>
             </div>
 
             {/* 3-in-a-row KPI Strip */}
             <div className="pt-8 border-t border-[#111827]/10 grid grid-cols-3 gap-6">
-              <div>
-                <div className="text-3xl sm:text-4xl font-extrabold font-mono text-[#111827] tabular-nums">
-                  1.67K
+              {t.kpis.map((kpi, index) => (
+                <div key={kpi.label}>
+                  <div
+                    className={`text-2xl sm:text-4xl font-extrabold font-mono tabular-nums ${
+                      index === 1
+                        ? 'text-[#164E3A]'
+                        : index === 2
+                          ? 'text-emerald-600'
+                          : 'text-[#111827]'
+                    }`}
+                  >
+                    {kpi.value}
+                  </div>
+                  <div className="text-xs uppercase font-bold tracking-wider text-[#6B7280] pt-1">
+                    {kpi.label}
+                  </div>
+                  <div className="text-xs text-[#9CA3AF] hidden sm:block">
+                    {kpi.sub}
+                  </div>
                 </div>
-                <div className="text-xs uppercase font-bold tracking-wider text-[#6B7280] pt-1">
-                  Pcs Produced
-                </div>
-                <div className="text-xs text-[#9CA3AF] hidden sm:block">
-                  Mozzarella units
-                </div>
-              </div>
-
-              <div>
-                <div className="text-2xl sm:text-4xl font-extrabold font-mono text-[#164E3A] tabular-nums">
-                  ≈1.05M
-                </div>
-                <div className="text-xs uppercase font-bold tracking-wider text-[#6B7280] pt-1">
-                  L Milk Processed
-                </div>
-                <div className="text-xs text-[#9CA3AF] hidden sm:block">
-                  RSI + Mitrayasa combined
-                </div>
-              </div>
-
-              <div>
-                <div className="text-3xl sm:text-4xl font-extrabold font-mono text-emerald-600 tabular-nums">
-                  0.35%
-                </div>
-                <div className="text-xs uppercase font-bold tracking-wider text-[#6B7280] pt-1">
-                  Reject Rate
-                </div>
-                <div className="text-xs text-[#9CA3AF] hidden sm:block">
-                  183 L of 52,378 L
-                </div>
-              </div>
+              ))}
             </div>
 
           </div>
@@ -120,18 +161,18 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-4 max-w-2xl">
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
-            OPERATIONAL METHODOLOGY
+            {t.principlesKicker}
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111827]">
-            Managerial Principles
+            {t.principlesTitle}
           </h2>
           <p className="text-base text-[#4B5563] leading-relaxed">
-            Managing people, process, and product on the factory floor with disciplined accountability.
+            {t.principlesDesc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-          {PORTFOLIO_DATA.managerialPrinciples.map((principle) => (
+          {data.managerialPrinciples.map((principle) => (
             <div
               key={principle.index}
               className="card-surface p-7 rounded-2xl hover:border-[#164E3A]/40 transition-all flex flex-col justify-between"
@@ -157,23 +198,23 @@ export default function HomePage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#111827]/10">
           <div className="space-y-2">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#164E3A]">
-              PROVEN TRACK RECORD
+              {t.milestonesKicker}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111827]">
-              Key Production Milestones
+              {t.milestonesTitle}
             </h2>
           </div>
           <Link
             href="/achievements"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#164E3A] hover:text-[#11382A]"
           >
-            <span>Explore all case studies</span>
+            <span>{t.milestonesLink}</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-          {PORTFOLIO_DATA.achievements.slice(0, 2).map((item) => (
+          {data.achievements.slice(0, 2).map((item) => (
             <div
               key={item.id}
               className="card-surface rounded-2xl p-7 flex flex-col justify-between hover:border-[#164E3A]/40 transition-all"
@@ -213,23 +254,23 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="card-midnight rounded-3xl p-8 sm:p-12 text-center space-y-6 text-white">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Ready to lead, scale, or optimize your operations?
+            {t.preFooterTitle}
           </h2>
           <p className="text-base text-gray-300 max-w-xl mx-auto leading-relaxed">
-            Available for full-time manufacturing leadership, operational consultancy, and cold chain distribution systems across Indonesia and abroad.
+            {t.preFooterDesc}
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <Link
               href="/contact"
               className="px-6 py-3.5 text-sm font-semibold text-[#111827] bg-white rounded-xl hover:bg-gray-100 transition-all shadow-md"
             >
-              Get in Touch Directly
+              {t.preFooterPrimary}
             </Link>
             <Link
               href="/experience"
               className="px-6 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all"
             >
-              View Full Experience
+              {t.preFooterSecondary}
             </Link>
           </div>
         </div>
