@@ -1,59 +1,75 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
-import { Factory, Cpu, ShieldCheck, ArrowRight, CheckCircle2, Sparkles, MapPin } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MapPin, Milk, ShieldCheck } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 
 const COPY = {
   en: {
     name: 'Hafizh Maulidan',
-    active: 'Active',
+    active: 'Work-ready',
     subtitle: 'Dairy Manufacturing · Production & Quality',
     facility: 'FACILITY',
     facilityValue: 'RSI Tasikmalaya',
-    kicker: 'DUAL-DISCIPLINE ADVANTAGE',
-    kickerRight: 'Factory Floor × Tech',
-    floorTitle: 'Floor Operations',
-    floorSub: 'Dairy Process & SOP',
-    floorItems: [
-      { strong: '12+ Standardized SOPs', rest: ' from milk intake to cheese vat' },
-      { strong: 'Cold Chain Integrity', rest: ' (2–8°C) Tasik → Bogor logistics' },
-      { strong: 'CIP Sanitation & QA', rest: ': Chemical CIP cycles, Lactoscan, 0.35% reject' },
+    kicker: 'WORK-READY · FARM & DAIRY OPERATIONS',
+    kickerRight: 'Hands-on proof',
+    items: [
+      {
+        strong: '10k–50k L/week raw milk reception',
+        rest: ' · container-level intake checks before production.',
+      },
+      {
+        strong: 'Mastitis, antibiotic & adulteration screening',
+        rest: ' · pH, peroxide/carbonate, residue, and mastitis checks on incoming milk.',
+      },
+      {
+        strong: 'CIP sanitation & 12 SOPs on floor',
+        rest: ' · pre/post-production CIP cycles and documented operating discipline.',
+      },
+      {
+        strong: 'Cold chain control',
+        rest: ' · 2–4 °C at plant storage, 2–8 °C during transit.',
+      },
+      {
+        strong: '0.35% reject rate',
+        rest: ' · 183 L rejected out of 52,378 L screened (low risk, accepted).',
+      },
     ],
-    systemsTitle: 'Systems & Tech',
-    systemsSub: 'IoT, Data & Dashboards',
-    systemsItems: [
-      { strong: 'IoT Sensor Firmware', rest: ': ESP32 telemetry & IP65 modules' },
-      { strong: 'Data & ML Analysis', rest: ': Python milk quality classification' },
-      { strong: 'Factory Dashboards', rest: ': Next.js + Sheets real-time stock' },
-    ],
-    badge: 'FAO Antibiotics · BNSP Hardware Supervisor',
-    link: 'Explore skills matrix',
+    badge: 'FAO Antibiotics · BNSP Certified',
+    link: 'See proof of impact',
   },
   id: {
     name: 'Hafizh Maulidan',
-    active: 'Aktif',
+    active: 'Siap kerja',
     subtitle: 'Manufaktur Susu · Produksi & Kendali Mutu',
     facility: 'FASILITAS',
     facilityValue: 'RSI Tasikmalaya',
-    kicker: 'KEUNGGULAN DUAL-DISIPLIN',
-    kickerRight: 'Lantai Pabrik × Teknologi',
-    floorTitle: 'Operasional Lantai',
-    floorSub: 'Proses Susu & SOP',
-    floorItems: [
-      { strong: '12+ SOP Terstandar', rest: ' dari intake susu hingga cheese vat' },
-      { strong: 'Integritas Rantai Dingin', rest: ' (2–8°C) logistik Tasik → Bogor' },
-      { strong: 'Sanitasi CIP & QA', rest: ': Siklus kimia CIP, Lactoscan, tingkat reject 0,35%' },
+    kicker: 'SIAP KERJA · OPERASIONAL FARM & SUSU',
+    kickerRight: 'Bukti lapangan',
+    items: [
+      {
+        strong: 'Penerimaan susu 10k–50k L/minggu',
+        rest: ' · pemeriksaan intake per kontainer sebelum masuk produksi.',
+      },
+      {
+        strong: 'Skrining mastitis, residu antibiotik & pemalsuan',
+        rest: ' · cek pH, peroksida/karbonat, residu, dan mastitis pada susu masuk.',
+      },
+      {
+        strong: 'Sanitasi CIP & 12 SOP di lantai',
+        rest: ' · siklus CIP sebelum/sesudah produksi dan disiplin kerja terdokumentasi.',
+      },
+      {
+        strong: 'Kendali rantai dingin',
+        rest: ' · 2–4 °C di penyimpanan pabrik, 2–8 °C saat transit.',
+      },
+      {
+        strong: 'Tingkat reject 0,35%',
+        rest: ' · 183 L ditolak dari 52.378 L yang diperiksa (risiko rendah, diterima).',
+      },
     ],
-    systemsTitle: 'Sistem & Teknologi',
-    systemsSub: 'IoT, Data & Dashboard',
-    systemsItems: [
-      { strong: 'Firmware Sensor IoT', rest: ': telemetri ESP32 & modul IP65' },
-      { strong: 'Analisis Data & ML', rest: ': klasifikasi mutu susu dengan Python' },
-      { strong: 'Dashboard Pabrik', rest: ': stok real-time Next.js + Sheets' },
-    ],
-    badge: 'Antibiotik FAO · Supervisor Hardware BNSP',
-    link: 'Jelajahi matriks keahlian',
+    badge: 'Antibiotik FAO · Tersertifikasi BNSP',
+    link: 'Lihat bukti dampak',
   },
 };
 
@@ -71,10 +87,10 @@ export default function FloorTelemetryWidget() {
       <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10 relative z-10">
         <div className="flex items-center gap-3.5">
           <div
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 font-mono text-sm font-bold text-emerald-200 ring-2 ring-emerald-500/30"
-            aria-label="Muhammad Hafizh Maulidan"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 ring-2 ring-emerald-500/30"
+            aria-label="Profile icon"
           >
-            HM
+            <Milk className="h-6 w-6 text-emerald-300" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -104,71 +120,28 @@ export default function FloorTelemetryWidget() {
       </div>
 
       {/* Kicker badge */}
-      <div className="mt-5 mb-4 flex items-center justify-between">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+      <div className="mt-5 mb-4 flex items-center justify-between gap-3">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400">
           {t.kicker}
         </span>
-        <span className="text-[11px] font-mono text-gray-400">
+        <span className="hidden sm:inline text-[11px] font-mono text-gray-400 shrink-0">
           {t.kickerRight}
         </span>
       </div>
 
-      {/* Dual Capabilities Bento Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 relative z-10">
-
-        {/* Domain 1: Factory Floor Operations */}
-        <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-emerald-500/40 transition-colors space-y-2.5">
-          <div className="flex items-center gap-2 text-emerald-300">
-            <div className="p-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/30">
-              <Factory className="w-4 h-4 text-emerald-400" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-white block leading-tight">
-                {t.floorTitle}
+      {/* Single proof panel */}
+      <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 relative z-10">
+        <ul className="space-y-2.5 text-xs text-gray-300">
+          {t.items.map((item) => (
+            <li key={item.strong} className="flex items-start gap-2 leading-snug">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+              <span>
+                <strong className="text-white">{item.strong}</strong>
+                <span className="text-gray-300">{item.rest}</span>
               </span>
-              <span className="text-[10px] text-gray-400 font-mono">
-                {t.floorSub}
-              </span>
-            </div>
-          </div>
-
-          <ul className="space-y-1.5 text-xs text-gray-300 pt-1">
-            {t.floorItems.map((item) => (
-              <li key={item.strong} className="flex items-start gap-1.5 leading-snug">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                <span><strong>{item.strong}</strong>{item.rest}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Domain 2: Systems, IoT & Analytics */}
-        <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-amber-500/40 transition-colors space-y-2.5">
-          <div className="flex items-center gap-2 text-amber-300">
-            <div className="p-1.5 rounded-lg bg-amber-500/20 border border-amber-500/30">
-              <Cpu className="w-4 h-4 text-amber-400" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-white block leading-tight">
-                {t.systemsTitle}
-              </span>
-              <span className="text-[10px] text-gray-400 font-mono">
-                {t.systemsSub}
-              </span>
-            </div>
-          </div>
-
-          <ul className="space-y-1.5 text-xs text-gray-300 pt-1">
-            {t.systemsItems.map((item) => (
-              <li key={item.strong} className="flex items-start gap-1.5 leading-snug">
-                <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span><strong>{item.strong}</strong>{item.rest}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Verified Badges Row */}
@@ -179,7 +152,7 @@ export default function FloorTelemetryWidget() {
         </div>
 
         <Link
-          href="/skills"
+          href="/impact"
           className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
         >
           <span>{t.link}</span>
