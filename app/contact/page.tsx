@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Mail, Linkedin, MapPin, Send, CheckCircle2, ChevronDown, MessageSquare, Clock } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { PORTFOLIO_DATA } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { useLanguage } from '@/components/LanguageProvider';
@@ -79,6 +80,7 @@ const COPY = {
 
 export default function ContactPage() {
   const { lang } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const t = COPY[lang];
   const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
 
@@ -131,37 +133,53 @@ export default function ContactPage() {
             {t.formTitle}
           </h2>
 
-          {submitted ? (
-            <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-[#164E3A] mx-auto" />
-              <h3 className="text-xl font-bold text-[#111827]">
-                {t.successTitle}
-              </h3>
-              <p className="text-sm text-[#4B5563] max-w-md mx-auto">
-                {t.successTextLead} <span className="font-semibold text-[#111827]">{data.profile.email}</span> {t.successTextTail}
-              </p>
-              <a
-                href={mailtoHref}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#164E3A] bg-white border border-[#164E3A]/30 rounded-lg hover:bg-gray-50"
+          <AnimatePresence mode="wait" initial={false}>
+            {submitted ? (
+              <motion.div
+                key="success"
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0, transition: { duration: 0.1 } } : { opacity: 0, y: -6 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3"
               >
-                <Send className="w-3.5 h-3.5" />
-                {t.reopen}
-              </a>
-              <div>
-                <button
-                  onClick={() => {
-                    setSubmitted(false);
-                    setMailtoHref('');
-                    setFormData({ name: '', email: '', subject: '', message: '' });
-                  }}
-                  className="mt-2 px-4 py-2 text-xs font-semibold text-gray-600 hover:text-[#164E3A]"
+                <CheckCircle2 className="w-12 h-12 text-[#164E3A] mx-auto" />
+                <h3 className="text-xl font-bold text-[#111827]">
+                  {t.successTitle}
+                </h3>
+                <p className="text-sm text-[#4B5563] max-w-md mx-auto">
+                  {t.successTextLead} <span className="font-semibold text-[#111827]">{data.profile.email}</span> {t.successTextTail}
+                </p>
+                <a
+                  href={mailtoHref}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#164E3A] bg-white border border-[#164E3A]/30 rounded-lg hover:bg-gray-50"
                 >
-                  {t.writeAnother}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+                  <Send className="w-3.5 h-3.5" />
+                  {t.reopen}
+                </a>
+                <div>
+                  <button
+                    onClick={() => {
+                      setSubmitted(false);
+                      setMailtoHref('');
+                      setFormData({ name: '', email: '', subject: '', message: '' });
+                    }}
+                    className="mt-2 px-4 py-2 text-xs font-semibold text-gray-600 hover:text-[#164E3A]"
+                  >
+                    {t.writeAnother}
+                  </button>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? { opacity: 0, transition: { duration: 0.1 } } : { opacity: 0, y: -6 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                onSubmit={handleSubmit}
+                className="space-y-5"
+              >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="text-xs font-bold uppercase text-gray-700 block mb-1.5">
@@ -226,8 +244,9 @@ export default function ContactPage() {
                 <Send className="w-4 h-4" />
                 <span>{t.submit}</span>
               </button>
-            </form>
-          )}
+              </motion.form>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Right Column: Direct Channels & Operational Info */}
@@ -307,30 +326,46 @@ export default function ContactPage() {
         </div>
 
         <div className="space-y-3 max-w-4xl">
-          {data.faqs.map((faq, idx) => (
-            <div
-              key={idx}
-              className="card-surface rounded-2xl border border-gray-200 overflow-hidden"
-            >
-              <button
-                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 font-bold text-[#111827] hover:text-[#164E3A] transition-colors"
+          {data.faqs.map((faq, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div
+                key={idx}
+                className="card-surface rounded-2xl border border-gray-200 overflow-hidden"
               >
-                <span className="text-base">{faq.q}</span>
-                <ChevronDown
-                  className={`w-5 h-5 text-gray-400 transition-transform ${
-                    openFaq === idx ? 'rotate-180 text-[#164E3A]' : ''
-                  }`}
-                />
-              </button>
+                <button
+                  onClick={() => setOpenFaq(open ? null : idx)}
+                  className="w-full py-5 px-6 text-left flex items-center justify-between gap-4 font-bold text-[#111827] hover:text-[#164E3A] transition-colors"
+                >
+                  <span className="text-base">{faq.q}</span>
+                  <motion.span
+                    animate={{ rotate: open ? 180 : 0 }}
+                    transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="shrink-0"
+                  >
+                    <ChevronDown className={`w-5 h-5 ${open ? 'text-[#164E3A]' : 'text-gray-400'}`} />
+                  </motion.span>
+                </button>
 
-              {openFaq === idx && (
-                <div className="px-6 pb-6 pt-1 text-sm text-[#4B5563] leading-relaxed border-t border-gray-100">
-                  {faq.a}
-                </div>
-              )}
-            </div>
-          ))}
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      key="content"
+                      initial={reduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                      animate={reduceMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                      exit={reduceMotion ? { opacity: 0, transition: { duration: 0.1 } } : { height: 0, opacity: 0 }}
+                      transition={reduceMotion ? { duration: 0 } : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 pb-6 pt-1 text-sm text-[#4B5563] leading-relaxed border-t border-gray-100">
+                        {faq.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
 

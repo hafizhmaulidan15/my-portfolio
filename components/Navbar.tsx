@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Factory, Menu, X, ArrowUpRight } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import LiveClock from './LiveClock';
 import LanguageSwitcher from './LanguageSwitcher';
 import { useLanguage } from './LanguageProvider';
+import { springSnappy } from '@/lib/motion';
 
 const COPY = {
   en: {
@@ -45,6 +47,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const t = COPY[lang];
 
   const isActive = (href: string) => {
@@ -93,13 +96,20 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`transition-colors whitespace-nowrap shrink-0 pb-1 border-b-2 ${
+                  className={`relative transition-colors whitespace-nowrap shrink-0 pb-1 ${
                     active
-                      ? 'text-[#164E3A] font-semibold border-[#164E3A]'
-                      : 'border-transparent hover:text-[#111827] hover:border-gray-300'
+                      ? 'text-[#164E3A] font-semibold'
+                      : 'text-[#4B5563] hover:text-[#111827]'
                   }`}
                 >
                   {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-x-0 -bottom-[1px] h-0.5 rounded-full bg-[#164E3A]"
+                      transition={reduceMotion ? { duration: 0 } : springSnappy}
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -138,52 +148,61 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#FAF8F5] border-b border-gray-200 px-4 pt-2 pb-6 space-y-3">
-          <div className="flex items-center justify-between pb-3 border-b border-gray-200">
-            <div className="flex items-center gap-2 text-xs text-[#164E3A] font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
-              <LiveClock showSeconds={true} />
+      <AnimatePresence initial={false}>
+        {mobileMenuOpen && (
+          <motion.div
+            key="mobile-drawer"
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0, transition: { duration: 0.1 } } : { opacity: 0, y: -8 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden bg-[#FAF8F5] border-b border-gray-200 px-4 pt-2 pb-6 space-y-3 overflow-hidden"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-gray-200">
+              <div className="flex items-center gap-2 text-xs text-[#164E3A] font-medium">
+                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                <LiveClock showSeconds={true} />
+              </div>
+              <span className="text-xs text-gray-500 font-medium">{t.unit}</span>
             </div>
-            <span className="text-xs text-gray-500 font-medium">{t.unit}</span>
-          </div>
 
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500">
-              {lang === 'en' ? 'Language' : 'Bahasa'}
-            </span>
-            <LanguageSwitcher />
-          </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500">
+                {lang === 'en' ? 'Language' : 'Bahasa'}
+              </span>
+              <LanguageSwitcher />
+            </div>
 
-          <div className="flex flex-col space-y-1">
-            {t.links.map((link) => (
+            <div className="flex flex-col space-y-1">
+              {t.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                    isActive(link.href)
+                      ? 'bg-emerald-100/70 text-[#164E3A] font-semibold'
+                      : 'text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="pt-2">
               <Link
-                key={link.href}
-                href={link.href}
+                href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive(link.href)
-                    ? 'bg-emerald-100/70 text-[#164E3A] font-semibold'
-                    : 'text-gray-700 hover:bg-gray-100'
-                }`}
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#164E3A] rounded-lg shadow-sm"
               >
-                {link.label}
+                {t.cta}
+                <ArrowUpRight className="w-4 h-4" />
               </Link>
-            ))}
-          </div>
-
-          <div className="pt-2">
-            <Link
-              href="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#164E3A] rounded-lg shadow-sm"
-            >
-              {t.cta}
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

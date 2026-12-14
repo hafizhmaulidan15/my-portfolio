@@ -2,11 +2,14 @@
 
 import Link from 'next/link';
 import { ArrowUpRight, ArrowRight, Factory, ChevronRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import FloorTelemetryWidget from '@/components/FloorTelemetryWidget';
 import EndorsementSection from '@/components/EndorsementSection';
+import CountUp from '@/components/CountUp';
 import { PORTFOLIO_DATA } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { useLanguage } from '@/components/LanguageProvider';
+import { fadeUp, stagger, viewportOnce } from '@/lib/motion';
 
 const COPY = {
   en: {
@@ -65,8 +68,11 @@ const COPY = {
 
 export default function HomePage() {
   const { lang } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const t = COPY[lang];
   const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+  const locale = lang === 'id' ? 'id-ID' : 'en-US';
+  const reveal = reduceMotion ? undefined : fadeUp;
 
   return (
     <div className="space-y-24 py-8 sm:py-12">
@@ -75,16 +81,21 @@ export default function HomePage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
           {/* Left Column: Typographic Impact */}
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            className="lg:col-span-7 space-y-6"
+            variants={reduceMotion ? undefined : stagger(0.02, 0.08)}
+            initial={reduceMotion ? false : 'hidden'}
+            animate={reduceMotion ? undefined : 'show'}
+          >
 
             {/* Kicker badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
+            <motion.div variants={reveal} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
               <Factory className="w-3.5 h-3.5" />
               <span>{t.kicker}</span>
-            </div>
+            </motion.div>
 
             {/* Display Headline with custom accent */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] leading-[1.08] text-balance">
+            <motion.h1 variants={reveal} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111827] leading-[1.08] text-balance">
               {t.titleLead}{' '}
               <span className="text-[#164E3A] relative inline-block">
                 {t.titleAccent}
@@ -96,15 +107,15 @@ export default function HomePage() {
                   <path d="M0,7 C50,1 150,1 200,7 L200,9 C150,3 50,3 0,9 Z" />
                 </svg>
               </span>
-            </h1>
+            </motion.h1>
 
             {/* Subheading */}
-            <p className="text-lg text-[#4B5563] leading-relaxed max-w-2xl font-normal">
+            <motion.p variants={reveal} className="text-lg text-[#4B5563] leading-relaxed max-w-2xl font-normal">
               {t.subheading}
-            </p>
+            </motion.p>
 
             {/* Primary Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <motion.div variants={reveal} className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#164E3A] rounded-xl hover:bg-[#11382A] transition-all shadow-sm hover:shadow-md"
@@ -120,10 +131,10 @@ export default function HomePage() {
                 {t.ctaSecondary}
                 <ArrowRight className="w-4 h-4 text-[#164E3A]" />
               </Link>
-            </div>
+            </motion.div>
 
             {/* 3-in-a-row KPI Strip */}
-            <div className="pt-8 border-t border-[#111827]/10 grid grid-cols-3 gap-6">
+            <motion.div variants={reveal} className="pt-8 border-t border-[#111827]/10 grid grid-cols-3 gap-6">
               {t.kpis.map((kpi, index) => (
                 <div key={kpi.label}>
                   <div
@@ -135,7 +146,9 @@ export default function HomePage() {
                           : 'text-[#111827]'
                     }`}
                   >
-                    {kpi.value}
+                    {index === 0 && <CountUp to={1.67} decimals={2} suffix="K" locale={locale} />}
+                    {index === 1 && <CountUp to={1.05} decimals={2} prefix="≈" suffix="M" locale={locale} />}
+                    {index === 2 && <CountUp to={0.35} decimals={2} suffix="%" locale={locale} />}
                   </div>
                   <div className="text-xs uppercase font-bold tracking-wider text-[#6B7280] pt-1">
                     {kpi.label}
@@ -145,14 +158,19 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
-            </div>
+            </motion.div>
 
-          </div>
+          </motion.div>
 
           {/* Right Column: Midnight Telemetry Widget */}
-          <div className="lg:col-span-5">
+          <motion.div
+            className="lg:col-span-5"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            transition={reduceMotion ? undefined : { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
+          >
             <FloorTelemetryWidget />
-          </div>
+          </motion.div>
 
         </div>
       </section>
@@ -171,11 +189,18 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-10"
+          variants={reduceMotion ? undefined : stagger(0, 0.07)}
+          initial={reduceMotion ? false : 'hidden'}
+          whileInView={reduceMotion ? undefined : 'show'}
+          viewport={viewportOnce}
+        >
           {data.managerialPrinciples.map((principle) => (
-            <div
+            <motion.div
               key={principle.index}
-              className="card-surface p-7 rounded-2xl hover:border-[#164E3A]/40 transition-all flex flex-col justify-between"
+              variants={reveal}
+              className="card-surface p-7 rounded-2xl hover:border-[#164E3A]/40 transition-colors flex flex-col justify-between"
             >
               <div>
                 <span className="text-3xl font-extrabold font-mono text-[#164E3A]/40 block mb-4">
@@ -188,9 +213,9 @@ export default function HomePage() {
                   {principle.description}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* 3. Featured Achievements & Case Studies Teaser */}

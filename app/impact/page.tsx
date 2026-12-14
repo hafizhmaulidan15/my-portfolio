@@ -3,10 +3,13 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Activity, Code2, ArrowRight, ClipboardCheck } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import CountUp from '@/components/CountUp';
 import { PORTFOLIO_DATA } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { calculateCheeseYield, validateMilkQuality } from '@/lib/metrics';
 import { useLanguage } from '@/components/LanguageProvider';
+import { fadeUp, stagger, viewportOnce } from '@/lib/motion';
 
 const COPY = {
   en: {
@@ -137,8 +140,11 @@ const COPY = {
 
 export default function ImpactPage() {
   const { lang } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const t = COPY[lang];
   const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+  const locale = lang === 'id' ? 'id-ID' : 'en-US';
+  const reveal = reduceMotion ? undefined : fadeUp;
 
   // Interactive floor simulation state
   const [simMilk, setSimMilk] = useState<number>(500);
@@ -168,10 +174,17 @@ export default function ImpactPage() {
       </div>
 
       {/* 2. Top Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <motion.div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        variants={reduceMotion ? undefined : stagger(0, 0.07)}
+        initial={reduceMotion ? false : 'hidden'}
+        whileInView={reduceMotion ? undefined : 'show'}
+        viewport={viewportOnce}
+      >
         {t.metrics.map((metric, index) => (
-          <div
+          <motion.div
             key={metric.label}
+            variants={reveal}
             className={`card-surface p-6 rounded-2xl space-y-2 border-t-4 ${
               index === 0
                 ? 'border-t-[#164E3A]'
@@ -186,14 +199,17 @@ export default function ImpactPage() {
               {metric.label}
             </span>
             <div className={`text-3xl font-extrabold font-mono tabular-nums ${metric.color}`}>
-              {metric.value}
+              {index === 0 && <CountUp to={1.05} decimals={2} prefix="≈" suffix="M L" locale={locale} />}
+              {index === 1 && <CountUp to={0.35} decimals={2} suffix="%" locale={locale} />}
+              {index === 2 && <CountUp to={1670} decimals={0} suffix={lang === 'id' ? ' pcs' : ' pcs'} locale={locale} />}
+              {index === 3 && <CountUp to={12} decimals={0} suffix={lang === 'id' ? ' SOP' : ' SOPs'} locale={locale} />}
             </div>
             <p className="text-xs text-[#6B7280]">
               {metric.note}
             </p>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       {/* 3. Interactive Floor Quality & Yield Calculator */}
       <div className="card-surface p-8 sm:p-10 rounded-3xl space-y-8 border border-gray-200">
@@ -294,36 +310,51 @@ export default function ImpactPage() {
 
             <div className="flex items-baseline justify-between pb-3 border-b border-white/10">
               <span className="text-sm text-gray-300">{t.yieldLabel}</span>
-              <span className="text-3xl font-mono font-extrabold text-amber-400 tabular-nums">
+              <motion.span
+                key={calculatedYield}
+                initial={reduceMotion ? false : { opacity: 0.6, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="text-3xl font-mono font-extrabold text-amber-400 tabular-nums"
+              >
                 {calculatedYield}%
-              </span>
+              </motion.span>
             </div>
 
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-gray-400">{t.gradeLabel}</span>
-                <span className={`font-mono font-bold px-2 py-0.5 rounded ${
-                  qualityEvaluation.grade === 'Tier 1'
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : qualityEvaluation.grade === 'Tier 2'
-                    ? 'bg-blue-500/20 text-blue-300'
-                    : 'bg-rose-500/20 text-rose-300'
-                }`}>
+                <motion.span
+                  layout={!reduceMotion}
+                  className={`font-mono font-bold px-2 py-0.5 rounded ${
+                    qualityEvaluation.grade === 'Tier 1'
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : qualityEvaluation.grade === 'Tier 2'
+                      ? 'bg-blue-500/20 text-blue-300'
+                      : 'bg-rose-500/20 text-rose-300'
+                  }`}
+                >
                   {qualityEvaluation.grade}
-                </span>
+                </motion.span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-gray-400">{t.statusLabel}</span>
-                <span className="font-semibold text-white">
+                <motion.span layout={!reduceMotion} className="font-semibold text-white">
                   {qualityEvaluation.passed ? t.accepted : t.rejected}
-                </span>
+                </motion.span>
               </div>
             </div>
 
-            <p className="text-xs text-gray-400 pt-2 border-t border-white/10 leading-relaxed">
+            <motion.p
+              key={qualityEvaluation.notes}
+              initial={reduceMotion ? false : { opacity: 0.7 }}
+              animate={{ opacity: 1 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.2 }}
+              className="text-xs text-gray-400 pt-2 border-t border-white/10 leading-relaxed"
+            >
               {qualityEvaluation.notes}
-            </p>
+            </motion.p>
           </div>
         </div>
       </div>
@@ -343,11 +374,18 @@ export default function ImpactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          variants={reduceMotion ? undefined : stagger(0, 0.08)}
+          initial={reduceMotion ? false : 'hidden'}
+          whileInView={reduceMotion ? undefined : 'show'}
+          viewport={viewportOnce}
+        >
           {data.qcCaseFiles.map((entry) => (
-            <div
+            <motion.div
               key={entry.id}
-              className="card-surface p-6 rounded-2xl space-y-4 border border-gray-200 hover:border-[#164E3A]/40 transition-all"
+              variants={reveal}
+              className="card-surface p-6 rounded-2xl space-y-4 border border-gray-200 hover:border-[#164E3A]/40 transition-colors"
             >
               <div className="flex items-center justify-between gap-3 pb-3 border-b border-gray-100">
                 <span className="text-xs font-mono text-gray-500">
@@ -394,9 +432,9 @@ export default function ImpactPage() {
                 </span>
                 <p className="text-xs text-[#4B5563] leading-relaxed">{entry.sopChange}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* Navigation Footer */}
