@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { Factory, Cpu, ShieldCheck, ArrowRight, CheckCircle2, Sparkles, MapPin } from 'lucide-react';
 import { useLanguage } from './LanguageProvider';
 
@@ -71,15 +70,11 @@ export default function FloorTelemetryWidget() {
       {/* Top Profile & Positioning Header */}
       <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10 relative z-10">
         <div className="flex items-center gap-3.5">
-          <div className="relative w-12 h-12 rounded-xl overflow-hidden ring-2 ring-emerald-500/30 shrink-0 bg-slate-800">
-            <Image
-              src="/profile-avatar.png"
-              alt="Muhammad Hafizh Maulidan"
-              fill
-              className="object-cover object-top"
-              sizes="48px"
-              priority
-            />
+          <div
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 font-mono text-sm font-bold text-emerald-200 ring-2 ring-emerald-500/30"
+            aria-label="Muhammad Hafizh Maulidan"
+          >
+            HM
           </div>
           <div>
             <div className="flex items-center gap-2">

@@ -261,6 +261,20 @@ export const PORTFOLIO_DATA_ID = {
         "Teknologi Cloud",
         "Rekayasa Perangkat Lunak"
       ]
+    },
+    {
+      institution: "Politeknik Mersing",
+      school: "Politeknik Mersing",
+      degree: "Mahasiswa Pertukaran",
+      field: "Program Pertukaran TVET SEAMEO",
+      period: "Mei 2022 – Jun 2022",
+      location: "Mersing, Johor, Malaysia",
+      focus: [
+        "XAMPP",
+        "Wireshark",
+        "Dasar Keamanan Siber",
+        "Kolaborasi Teknis ASEAN"
+      ]
     }
   ],
 
@@ -625,7 +639,7 @@ export const PORTFOLIO_DATA_ID = {
     },
     {
       q: "Apakah Anda terbuka untuk relokasi internasional, peran operasional, atau kolaborasi agribisnis?",
-      a: "Ya. Saya sedang mempersiapkan diri untuk peran pengolahan susu, kontrol kualitas, dan operasional peternakan di wilayah regional Australia (Working Holiday Visa Subclass 462, tanpa memerlukan sponsor perusahaan) dan Selandia Baru, sekaligus melanjutkan jalur studi pascasarjana di bidang Agribusiness Management. Saya biasanya membalas pesan dalam waktu maksimal 24 jam."
+      a: "Ya. Saya sedang mempersiapkan peran pengolahan susu, QC & laboratorium, dan operasional peternakan di wilayah regional Australia melalui Working Holiday Visa (Subclass 462, tanpa memerlukan sponsor perusahaan), sekaligus studi lanjut Magister Agribusiness Management di Selandia Baru. Saya terbuka untuk peran susu dan agribisnis di kedua negara, dan persiapan visa sedang berjalan. Saya biasanya membalas semua pertanyaan dalam maksimal 24 jam."
     }
   ]
 };

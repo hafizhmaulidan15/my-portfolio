@@ -67,7 +67,6 @@ const personSchema = {
   '@type': 'Person',
   name: SITE_NAME,
   url: SITE_URL,
-  image: `${SITE_URL}/profile-avatar.jpg`,
   jobTitle: 'Head of Unit Production & Operations',
   description:
     'Dairy manufacturing and quality operations leader. Head of Unit Production & Operations at Rumah Susu Indonesia; Production Assistant and Machine Learning & Data Engineer at Mitrayasa Dairy Natural.',

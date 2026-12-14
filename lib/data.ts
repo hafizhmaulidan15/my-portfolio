@@ -332,6 +332,20 @@ export const PORTFOLIO_DATA = {
         "Cloud Technology",
         "Software Engineering"
       ]
+    },
+    {
+      institution: "Politeknik Mersing",
+      school: "Politeknik Mersing",
+      degree: "Exchange Student",
+      field: "SEAMEO TVET Student Exchange",
+      period: "May 2022 – Jun 2022",
+      location: "Mersing, Johor, Malaysia",
+      focus: [
+        "XAMPP",
+        "Wireshark",
+        "Cybersecurity Fundamentals",
+        "ASEAN Technical Collaboration"
+      ]
     }
   ],
 
@@ -696,7 +710,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       q: "Are you open to international relocation, operations roles, or agribusiness collaborations?",
-      a: "Yes. I am actively preparing for hands-on dairy processing, quality control, and farm operations roles in regional Australia (Working Holiday Visa Subclass 462, requiring no employer sponsorship) and New Zealand, alongside postgraduate pathways in Agribusiness Management. I typically respond to all inquiries within 24 hours."
+      a: "Yes. I am preparing for hands-on dairy processing, QC & lab, and farm operations roles in regional Australia under the Working Holiday Visa (Subclass 462, requiring no employer sponsorship), alongside postgraduate Master's studies in Agribusiness Management in New Zealand. I am open to dairy and agribusiness roles in both countries, and visa preparation is in progress. I typically respond to all inquiries within 24 hours."
     }
   ]
 };

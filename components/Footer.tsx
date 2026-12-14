@@ -10,7 +10,7 @@ const COPY = {
   en: {
     subtitle: 'Dairy Manufacturing · Production & Quality',
     description:
-      'Production at a single Tasikmalaya dairy plant under two employers: heading the processing unit for Rumah Susu Indonesia and running floor operations plus raw milk reception testing for Mitrayasa Dairy Natural. SOPs, cold chain, and container-level quality control.',
+      'Production at a single Tasikmalaya dairy plant under two employers: heading the processing unit for Rumah Susu Indonesia and running floor operations plus raw milk reception testing for Mitrayasa Dairy Natural. SOPs, cold chain, and container-level quality control. Open to regional Australia and New Zealand.',
     location: 'Tasikmalaya & Bogor, West Java, Indonesia',
     navHeading: 'Operations & Profile',
     links: [
@@ -23,15 +23,15 @@ const COPY = {
     ],
     inquiryHeading: 'Direct Inquiry',
     inquiryText:
-      'Available for full-time plant leadership, operations management, and dairy processing consultations.',
+      'Open to hands-on dairy processing, QC, and farm operations roles in regional Australia and New Zealand; plant leadership and consulting where relevant.',
     badge: 'FAO Antibiotics · BNSP Certified',
     rights: 'Dairy Operations & Production Leader.',
-    bottom: ['Rumah Susu Indonesia · Mitrayasa Dairy', 'IPB University', 'Computer Engineering Tech'],
+    bottom: ['Rumah Susu Indonesia · Mitrayasa Dairy', 'IPB University', 'Computer Engineering Tech', 'Australia WHV 462 · NZ Agribusiness · ID'],
   },
   id: {
     subtitle: 'Manufaktur Susu · Produksi & Kendali Mutu',
     description:
-      'Produksi di satu pabrik susu Tasikmalaya di bawah dua perusahaan: memimpin unit pengolahan Rumah Susu Indonesia sekaligus menjalankan operasional lantai produksi dan uji penerimaan susu segar untuk Mitrayasa Dairy Natural. SOP, rantai dingin, dan kendali mutu tingkat kontainer.',
+      'Produksi di satu pabrik susu Tasikmalaya di bawah dua perusahaan: memimpin unit pengolahan Rumah Susu Indonesia sekaligus menjalankan operasional lantai produksi dan uji penerimaan susu segar untuk Mitrayasa Dairy Natural. SOP, rantai dingin, dan kendali mutu tingkat kontainer. Terbuka untuk Australia dan Selandia Baru regional.',
     location: 'Tasikmalaya & Bogor, Jawa Barat, Indonesia',
     navHeading: 'Operasional & Profil',
     links: [
@@ -44,10 +44,10 @@ const COPY = {
     ],
     inquiryHeading: 'Inkuiri Langsung',
     inquiryText:
-      'Tersedia untuk peran kepemimpinan pabrik penuh waktu, manajemen operasional, dan konsultasi pengolahan susu.',
+      'Terbuka untuk peran pengolahan susu, QC, dan operasional peternakan di Australia dan Selandia Baru regional; kepemimpinan pabrik dan konsultasi bila relevan.',
     badge: 'Antibiotik FAO · Tersertifikasi BNSP',
     rights: 'Pemimpin Operasional & Produksi Susu.',
-    bottom: ['Rumah Susu Indonesia · Mitrayasa Dairy', 'IPB University', 'Computer Engineering Tech'],
+    bottom: ['Rumah Susu Indonesia · Mitrayasa Dairy', 'IPB University', 'Computer Engineering Tech', 'Australia WHV 462 · NZ Agribisnis · ID'],
   },
 };
 
@@ -149,11 +149,12 @@ export default function Footer() {
             © {currentYear} Muhammad Hafizh Maulidan · {t.rights}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[#6B7280]">
-            <span>{t.bottom[0]}</span>
-            <span>·</span>
-            <span>{t.bottom[1]}</span>
-            <span>·</span>
-            <span>{t.bottom[2]}</span>
+            {t.bottom.map((item, index) => (
+              <span key={item} className="flex items-center gap-2 sm:gap-4">
+                {index > 0 && <span aria-hidden="true">·</span>}
+                <span>{item}</span>
+              </span>
+            ))}
           </div>
         </div>
       </div>
