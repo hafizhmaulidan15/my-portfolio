@@ -42,7 +42,7 @@ export const PORTFOLIO_DATA_ID = {
 
   liveFloorStatus: {
     facility: "Unit Pengolahan Susu · RSI Tasikmalaya",
-    location: "Tasikmalaya, Jawa Barat (UTC+7)",
+    location: "Tasikmalaya, West Java (UTC+7)",
     currentShift: "Shift Siang · Pasteurisasi & Pengemasan",
     nextShiftCountdown: "Siap untuk Pengiriman",
     lineStatus: "Berjalan Optimal · Suhu 2–8°C Terkendali",
@@ -221,15 +221,27 @@ export const PORTFOLIO_DATA_ID = {
 
   certifications: [
     {
-      title: "Responsible Use of Antibiotics in Livestock",
+      title: "Antimicrobial Resistance in Animals",
+      issuer: "The Open University / The Fleming Fund",
+      validity: "Des 2026"
+    },
+    {
+      title: "E-learning Methodologies and Good Practices",
       issuer: "FAO (Food and Agriculture Organization)",
-      validity: "Okt 2026",
-      credentialId: "8919176492MM"
+      validity: "Nov 2026",
+      credentialId: "6426327299MM"
     },
     {
       title: "Science and Risk Analysis in Codex",
       issuer: "FAO (Food and Agriculture Organization)",
-      validity: "Nov 2026"
+      validity: "Nov 2026",
+      credentialId: "9795851815MM"
+    },
+    {
+      title: "Responsible Use of Antibiotics in Livestock",
+      issuer: "FAO (Food and Agriculture Organization)",
+      validity: "Okt 2026",
+      credentialId: "8919176492MM"
     },
     {
       title: "Hardware Installation Supervisor",
@@ -639,7 +651,7 @@ export const PORTFOLIO_DATA_ID = {
     },
     {
       q: "Apakah Anda terbuka untuk relokasi internasional, peran operasional, atau kolaborasi agribisnis?",
-      a: "Ya. Saya sedang mempersiapkan peran pengolahan susu, QC & laboratorium, dan operasional peternakan di wilayah regional Australia melalui Working Holiday Visa (Subclass 462, tanpa memerlukan sponsor perusahaan), sekaligus studi lanjut Magister Agribusiness Management di Selandia Baru. Saya terbuka untuk peran susu dan agribisnis di kedua negara, dan persiapan visa sedang berjalan. Saya biasanya membalas semua pertanyaan dalam maksimal 24 jam."
+      a: "Australia: ya — peran pengolahan susu, QC/laboratorium, dan operasional peternakan di area regional melalui visa Subclass 462 Work and Holiday (tanpa sponsor perusahaan). Selandia Baru: peran agribisnis/operasional susu seiring jalur Master Agribusiness Management (jalur studi + karier). Jalurnya berbeda, fondasinya sama: operasi lantai produksi, QC susu segar, dan keamanan pangan."
     }
   ]
 };

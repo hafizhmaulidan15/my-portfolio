@@ -13,7 +13,7 @@ import { springSnappy } from '@/lib/motion';
 const COPY = {
   en: {
     subtitle: 'Dairy Manufacturing · Production & QC',
-    mobility: 'Open to Roles · ID, Australia (WHV 462) & NZ',
+    mobility: 'Open to: Regional AU farm/dairy ops (WHV 462, no sponsorship) · NZ agribusiness/dairy (Master\'s pathway) · ID',
     links: [
       { href: '/', label: 'Home' },
       { href: '/about', label: 'About' },
@@ -28,7 +28,7 @@ const COPY = {
   },
   id: {
     subtitle: 'Manufaktur Susu · Produksi & Kendali Mutu',
-    mobility: 'Terbuka untuk Peran · ID, Australia (WHV 462) & NZ',
+    mobility: 'Terbuka untuk: Operasional farm/susu AU regional (WHV 462, tanpa sponsor) · Agribisnis/susu NZ (jalur Master) · ID',
     links: [
       { href: '/', label: 'Beranda' },
       { href: '/about', label: 'Tentang' },

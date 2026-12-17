@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Activity, Code2, ArrowRight, ClipboardCheck } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import CountUp from '@/components/CountUp';
-import { PORTFOLIO_DATA } from '@/lib/data';
+import { PORTFOLIO_DATA, PORTFOLIO_STATS } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { calculateCheeseYield, validateMilkQuality } from '@/lib/metrics';
 import { useLanguage } from '@/components/LanguageProvider';
@@ -22,13 +22,13 @@ const COPY = {
       {
         label: 'TOTAL MILK PROCESSED',
         value: '≈1.05M L',
-        note: 'RSI 52,378 L logged + Mitrayasa ≈1.0M L, ramped to 50K L/week over the last 3 months',
+        note: 'RSI 52,378 L logged (inventory reconciliation) + Mitrayasa ≈1.0M L (10–50K L/week over ~11 months)',
         color: 'text-[#111827]',
       },
       {
         label: 'DEFECT REJECT RATE',
         value: '0.35%',
-        note: 'Cup 130ml & bottle line, target < 1.00% · 183 L rejected of 52,378 L (RSI only)',
+        note: 'Cup 130ml & bottle line (RSI only): 183 L rejected of 52,378 L screened, target < 1.00%',
         color: 'text-emerald-600',
       },
       {
@@ -84,19 +84,19 @@ const COPY = {
       {
         label: 'TOTAL SUSU DIPROSES',
         value: '≈1,05M L',
-        note: 'RSI 52.378 L tercatat + Mitrayasa ≈1,0M L, naik ke 50K L/minggu selama 3 bulan terakhir',
+        note: 'RSI 52.378 L tercatat (rekonsiliasi inventori) + Mitrayasa ≈1,0M L (10–50K L/minggu selama ~11 bulan)',
         color: 'text-[#111827]',
       },
       {
         label: 'TINGKAT REJECT DEFECT',
         value: '0,35%',
-        note: 'Lini cup 130ml & botol, target < 1,00% · 183 L ditolak dari 52.378 L (RSI saja)',
+        note: 'Lini cup 130ml & botol (RSI saja): 183 L ditolak dari 52.378 L diperiksa, target < 1,00%',
         color: 'text-emerald-600',
       },
       {
         label: 'MOZZARELLA DIPRODUKSI',
         value: '1.670 pcs',
-        note: 'Batch keju komersial pertama dikemas @200g',
+        note: 'Batch keju komersial RSI, dikemas @200g',
         color: 'text-amber-600',
       },
       {
@@ -199,10 +199,10 @@ export default function ImpactPage() {
               {metric.label}
             </span>
             <div className={`text-3xl font-extrabold font-mono tabular-nums ${metric.color}`}>
-              {index === 0 && <CountUp to={1.05} decimals={2} prefix="≈" suffix="M L" locale={locale} />}
-              {index === 1 && <CountUp to={0.35} decimals={2} suffix="%" locale={locale} />}
-              {index === 2 && <CountUp to={1670} decimals={0} suffix={lang === 'id' ? ' pcs' : ' pcs'} locale={locale} />}
-              {index === 3 && <CountUp to={12} decimals={0} suffix={lang === 'id' ? ' SOP' : ' SOPs'} locale={locale} />}
+               {index === 0 && <CountUp to={PORTFOLIO_STATS.milkTotalLiters / 1_000_000} decimals={2} prefix="≈" suffix="M L" locale={locale} />}
+              {index === 1 && <CountUp to={PORTFOLIO_STATS.rejectRatePct} decimals={2} suffix="%" locale={locale} />}
+              {index === 2 && <CountUp to={PORTFOLIO_STATS.mozzarellaPieces} decimals={0} suffix=" pcs" locale={locale} />}
+              {index === 3 && <CountUp to={PORTFOLIO_STATS.sopCount} decimals={0} suffix={lang === 'id' ? ' SOP' : ' SOPs'} locale={locale} />}
             </div>
             <p className="text-xs text-[#6B7280]">
               {metric.note}

@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import FloorTelemetryWidget from '@/components/FloorTelemetryWidget';
 import EndorsementSection from '@/components/EndorsementSection';
 import CountUp from '@/components/CountUp';
-import { PORTFOLIO_DATA } from '@/lib/data';
+import { PORTFOLIO_DATA, PORTFOLIO_STATS } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { useLanguage } from '@/components/LanguageProvider';
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion';
@@ -21,9 +21,9 @@ const COPY = {
     ctaPrimary: 'Start a conversation',
     ctaSecondary: 'View achievements',
     kpis: [
-      { value: '1.67K', label: 'PCS PRODUCED', sub: 'Mozzarella units' },
+      { value: '1.67K', label: 'PCS PRODUCED', sub: 'Mozzarella units (RSI Tasikmalaya)' },
       { value: '≈1.05M', label: 'L MILK PROCESSED', sub: 'RSI + Mitrayasa combined' },
-      { value: '0.35%', label: 'REJECT RATE', sub: '183 L of 52,378 L' },
+      { value: '0.35%', label: 'REJECT RATE', sub: '183 L rejected of 52,378 L screened (RSI)' },
     ],
     principlesKicker: 'OPERATIONAL METHODOLOGY',
     principlesTitle: 'Managerial Principles',
@@ -34,7 +34,7 @@ const COPY = {
     milestonesLink: 'Explore all case studies',
     preFooterTitle: 'Ready to lead, scale, or optimize your operations?',
     preFooterDesc:
-      'Open to hands-on dairy processing, quality control, and agribusiness roles across Indonesia, regional Australia (Subclass 462 WHV, no sponsorship required), and New Zealand.',
+      "Open to hands-on dairy processing, quality control, and farm operations in regional Australia (Subclass 462 WHV, no sponsorship required), and to agribusiness/dairy roles in New Zealand (Master's Agribusiness Management pathway).",
     preFooterPrimary: 'Get in Touch Directly',
     preFooterSecondary: 'View Full Experience',
   },
@@ -47,9 +47,9 @@ const COPY = {
     ctaPrimary: 'Mulai percakapan',
     ctaSecondary: 'Lihat pencapaian',
     kpis: [
-      { value: '1,67K', label: 'PCS DIPRODUKSI', sub: 'Unit mozzarella' },
+      { value: '1,67K', label: 'PCS DIPRODUKSI', sub: 'Unit mozzarella (RSI Tasikmalaya)' },
       { value: '≈1,05M', label: 'L SUSU DIPROSES', sub: 'Gabungan RSI + Mitrayasa' },
-      { value: '0,35%', label: 'TINGKAT REJECT', sub: '183 L dari 52.378 L' },
+      { value: '0,35%', label: 'TINGKAT REJECT', sub: '183 L ditolak dari 52.378 L diperiksa (RSI)' },
     ],
     principlesKicker: 'METODOLOGI OPERASIONAL',
     principlesTitle: 'Prinsip Manajerial',
@@ -60,7 +60,7 @@ const COPY = {
     milestonesLink: 'Jelajahi semua studi kasus',
     preFooterTitle: 'Siap memimpin, memperbesar skala, atau mengoptimalkan operasional Anda?',
     preFooterDesc:
-      'Terbuka untuk peran pengolahan susu, kendali mutu, dan agribisnis di Indonesia, wilayah regional Australia (WHV Subclass 462, tanpa sponsor), maupun Selandia Baru.',
+      'Terbuka untuk peran pengolahan susu, kendali mutu, dan operasional peternakan di Australia regional (WHV Subclass 462, tanpa sponsor), serta peran agribisnis/susu di Selandia Baru (jalur Master Agribusiness Management).',
     preFooterPrimary: 'Hubungi Langsung',
     preFooterSecondary: 'Lihat Pengalaman Lengkap',
   },

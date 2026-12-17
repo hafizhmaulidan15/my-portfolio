@@ -24,7 +24,7 @@ const COPY = {
       'On the floor, I run mozzarella and cheddar trial batches, adjusting acidification, salt, and moisture against stretch, texture, and yield targets, and scale only what repeats. When a batch fails, I trace the cause, recover what I can, and update the SOP so the same fault does not return.',
     ],
     anzParagraph:
-      "My next step is the Australia and New Zealand dairy and agribusiness sector: hands-on processing, QC, and farm operations in regional Australia (Subclass 462 WHV, no sponsorship), alongside a Master's in Agribusiness Management in New Zealand.",
+      "For Australia, I am targeting hands-on dairy processing, quality control, and farm operations in regional areas through the Subclass 462 Work and Holiday visa (no employer sponsorship required). For New Zealand, I am building toward agribusiness and dairy operations roles alongside a Master's in Agribusiness Management pathway.",
     mandateTitle: 'The Operations Mandate',
     profileKicker: 'OPERATIONAL PROFILE',
     currentRoles: 'Current Roles',
@@ -59,7 +59,7 @@ const COPY = {
       'Di lantai produksi, saya menjalankan batch uji mozzarella dan cheddar, menyesuaikan acidifikasi, garam, dan kelembapan terhadap target stretch, tekstur, dan yield, lalu hanya menaikkan skala formula yang terbukti berulang. Saat batch gagal, saya lacak penyebabnya, pulihkan yang bisa dipulihkan, dan perbarui SOP agar kesalahan yang sama tidak terulang.',
     ],
     anzParagraph:
-      'Langkah saya berikutnya adalah sektor dairy dan agribisnis Australia serta Selandia Baru: peran pengolahan, QC, dan operasional peternakan secara hands-on di Australia regional (WHV Subclass 462, tanpa sponsor), sekaligus studi Master Agribusiness Management di Selandia Baru.',
+      'Untuk Australia, saya menargetkan peran pengolahan susu, quality control, dan operasional peternakan secara hands-on di area regional melalui visa Subclass 462 Work and Holiday (tanpa sponsor perusahaan). Untuk Selandia Baru, saya membangun arah ke peran agribisnis dan operasional susu seiring jalur Master Agribusiness Management.',
     mandateTitle: 'Mandat Operasional',
     profileKicker: 'PROFIL OPERASIONAL',
     currentRoles: 'Peran Saat Ini',

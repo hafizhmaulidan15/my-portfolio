@@ -13,7 +13,7 @@ const COPY = {
     titleLead: 'Ready for',
     titleAccent: 'real work.',
     intro:
-      'I run operations on the floor: CIP sanitation, raw milk QC, cheese vat processing, and cold chain reliability. Open to hands-on dairy production, quality control, and agribusiness roles across Indonesia, regional Australia (Subclass 462 WHV, no sponsorship required), and New Zealand.',
+      "I run operations on the floor: CIP sanitation, raw milk QC, cheese vat processing, and cold chain reliability. Open to hands-on dairy production, quality control, and farm operations in regional Australia (Subclass 462 WHV, no sponsorship required). Also open to agribusiness/dairy roles in New Zealand (Master's Agribusiness Management pathway).",
     formTitle: 'Send an Inquiry',
     nameLabel: 'Your Name *',
     namePlaceholder: 'e.g. Sarah Jenkins',
@@ -47,7 +47,7 @@ const COPY = {
     titleLead: 'Siap untuk',
     titleAccent: 'kerja nyata.',
     intro:
-      'Saya terbiasa memegang langsung operasional di lantai produksi: sanitasi CIP, pengujian QC susu mentah, pengolahan keju, hingga keandalan rantai dingin. Terbuka untuk peluang kerja di bidang produksi susu, kontrol kualitas, dan agribisnis di Indonesia, wilayah regional Australia (WHV Subclass 462, tanpa sponsor), maupun Selandia Baru.',
+      'Saya terbiasa memegang langsung operasional di lantai produksi: sanitasi CIP, pengujian QC susu mentah, pengolahan keju, hingga keandalan rantai dingin. Terbuka untuk peran produksi susu, quality control, dan operasional peternakan di Australia regional (WHV Subclass 462, tanpa sponsor). Juga terbuka untuk peran agribisnis/susu di Selandia Baru (jalur Master Agribusiness Management).',
     formTitle: 'Kirim Inkuiri',
     nameLabel: 'Nama Anda *',
     namePlaceholder: 'cth. Budi Santoso',

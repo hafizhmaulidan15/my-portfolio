@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MapPin, Milk, ShieldCheck } from 'lucide-react';
+import { PORTFOLIO_STATS } from '@/lib/data';
 import { useLanguage } from './LanguageProvider';
 
 const COPY = {
@@ -15,7 +16,7 @@ const COPY = {
     kickerRight: 'Hands-on proof',
     items: [
       {
-        strong: '10k–50k L/week raw milk reception',
+        strong: '10,000–50,000 L/week raw milk reception',
         rest: ' · container-level intake checks before production.',
       },
       {
@@ -31,8 +32,8 @@ const COPY = {
         rest: ' · 2–4 °C at plant storage, 2–8 °C during transit.',
       },
       {
-        strong: '0.35% reject rate',
-        rest: ' · 183 L rejected out of 52,378 L screened (low risk, accepted).',
+        strong: '0.35% reject rate (RSI line)',
+        rest: ' · 183 L rejected out of 52,378 L screened (RSI, low risk, accepted).',
       },
     ],
     badge: 'FAO Antibiotics · BNSP Certified',
@@ -48,7 +49,7 @@ const COPY = {
     kickerRight: 'Bukti lapangan',
     items: [
       {
-        strong: 'Penerimaan susu 10k–50k L/minggu',
+        strong: 'Penerimaan susu 10.000–50.000 L/minggu',
         rest: ' · pemeriksaan intake per kontainer sebelum masuk produksi.',
       },
       {
@@ -64,8 +65,8 @@ const COPY = {
         rest: ' · 2–4 °C di penyimpanan pabrik, 2–8 °C saat transit.',
       },
       {
-        strong: 'Tingkat reject 0,35%',
-        rest: ' · 183 L ditolak dari 52.378 L yang diperiksa (risiko rendah, diterima).',
+        strong: 'Tingkat reject 0,35% (lini RSI)',
+        rest: ' · 183 L ditolak dari 52.378 L yang diperiksa (RSI, risiko rendah, diterima).',
       },
     ],
     badge: 'Antibiotik FAO · Tersertifikasi BNSP',

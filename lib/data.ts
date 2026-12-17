@@ -69,6 +69,24 @@ export interface SkillCategory {
   }[];
 }
 
+export const PORTFOLIO_STATS = {
+  mozzarellaPieces: 1670,
+  mozzarellaLabel: '1,670 pcs',
+  milkTotalLiters: 1050000,
+  milkTotalLabel: '≈1.05M L',
+  milkRsiLiters: 52378,
+  milkMitrayasaLabel: '≈1.0M L',
+  rejectRatePct: 0.35,
+  rejectLiters: 183,
+  intakeScreenedLiters: 52378,
+  weeklyIntakeMin: 10000,
+  weeklyIntakeMax: 50000,
+  weeklyIntakeLabel: '10,000–50,000 L/week',
+  sopCount: 12,
+  coldChainPlantC: '2–4 °C',
+  coldChainTransitC: '2–8 °C',
+} as const;
+
 export const PORTFOLIO_DATA = {
   profile: {
     name: "Muhammad Hafizh Maulidan",
@@ -113,7 +131,7 @@ export const PORTFOLIO_DATA = {
 
   liveFloorStatus: {
     facility: "Unit Pengolahan Susu · RSI Tasikmalaya",
-    location: "Tasikmalaya, Jawa Barat (UTC+7)",
+    location: "Tasikmalaya, West Java (UTC+7)",
     currentShift: "Shift Siang · Pasteurization & Packaging",
     nextShiftCountdown: "Ready for Dispatch",
     lineStatus: "Optimal Running · Temperature 2–4°C Controlled",
@@ -292,15 +310,27 @@ export const PORTFOLIO_DATA = {
 
   certifications: [
     {
-      title: "Responsible Use of Antibiotics in Livestock",
+      title: "Antimicrobial Resistance in Animals",
+      issuer: "The Open University / The Fleming Fund",
+      validity: "Dec 2026"
+    },
+    {
+      title: "E-learning Methodologies and Good Practices",
       issuer: "FAO (Food and Agriculture Organization)",
-      validity: "Oct 2026",
-      credentialId: "8919176492MM"
+      validity: "Nov 2026",
+      credentialId: "6426327299MM"
     },
     {
       title: "Science and Risk Analysis in Codex",
       issuer: "FAO (Food and Agriculture Organization)",
-      validity: "Nov 2026"
+      validity: "Nov 2026",
+      credentialId: "9795851815MM"
+    },
+    {
+      title: "Responsible Use of Antibiotics in Livestock",
+      issuer: "FAO (Food and Agriculture Organization)",
+      validity: "Oct 2026",
+      credentialId: "8919176492MM"
     },
     {
       title: "Hardware Installation Supervisor",
@@ -710,7 +740,7 @@ export const PORTFOLIO_DATA = {
     },
     {
       q: "Are you open to international relocation, operations roles, or agribusiness collaborations?",
-      a: "Yes. I am preparing for hands-on dairy processing, QC & lab, and farm operations roles in regional Australia under the Working Holiday Visa (Subclass 462, requiring no employer sponsorship), alongside postgraduate Master's studies in Agribusiness Management in New Zealand. I am open to dairy and agribusiness roles in both countries, and visa preparation is in progress. I typically respond to all inquiries within 24 hours."
+      a: "Australia: yes — hands-on dairy processing, QC/lab, and farm operations in regional areas via Subclass 462 Work and Holiday visa (no employer sponsorship required). New Zealand: agribusiness/dairy operations roles alongside a Master’s Agribusiness Management pathway (study + career pathway). Different routes, same dairy/food-safety foundation."
     }
   ]
 };
