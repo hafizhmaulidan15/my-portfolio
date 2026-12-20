@@ -252,7 +252,18 @@ export default function ExperiencePage() {
                 {cert.issuer}
               </p>
               <span className="text-[10px] font-mono text-gray-400 block pt-1">
-                {cert.credentialId ? `ID: ${cert.credentialId}` : t.credentialIssued}
+                {cert.url ? (
+                  <Link
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#164E3A] hover:underline hover:text-[#11382A]"
+                  >
+                    {cert.credentialId ? `ID: ${cert.credentialId}` : t.credentialIssued}
+                  </Link>
+                ) : (
+                  cert.credentialId ? `ID: ${cert.credentialId}` : t.credentialIssued
+                )}
               </span>
             </div>
           ))}

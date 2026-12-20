@@ -260,89 +260,93 @@ export const PORTFOLIO_DATA = {
       ],
       skills: ["Project Management", "Full-Lifecycle Web Dev", "WhatsApp API", "JavaScript", "Responsive UI/UX", "SEO Optimization"]
     },
-    {
-      role: "Internet of Things Engineer",
-      company: "PT Matra Kreasi Mandiri",
-      location: "Bogor, West Java (On-Site)",
-      period: "Aug 2024 – Nov 2024",
-      type: "Internship · Engineering",
-      kpis: [
-        { label: "Hardware Calibrated", val: "24+" },
-        { label: "Latency", val: "<1s" },
-        { label: "Systems", val: "Device-to-Cloud" }
-      ],
-      overview: "Developed and maintained IoT-driven automation systems, integrating sensors, microcontrollers, and cloud-based monitoring tools.",
-      responsibilities: [
-        "Designed monitoring solutions for real-time data collection, system diagnostics, and device-to-cloud communication.",
-        "Conducted hardware testing, calibration, and wiring validation to ensure system reliability.",
-        "Implemented automation features such as relay control, alert notifications, and technical documentation workflows."
-      ],
-      achievements: [
-        "Improved system uptime and diagnostic responsiveness across active IoT monitoring setups.",
-        "Standardized testing protocols and technical documentation to streamline onboarding and hardware troubleshooting."
-      ],
-      skills: ["IoT Automation", "ESP32 & Sensors", "Relay Control", "Hardware Calibration", "Device-to-Cloud", "Firmware Updates"]
-    },
-    {
-      role: "Exchange Student",
-      company: "Politeknik Mersing",
-      location: "Johor, Malaysia (On-Site)",
-      period: "May 2022 – Jun 2022",
-      type: "Contract · ASEAN SEAMEO TVET",
-      kpis: [
-        { label: "Cohort Selected", val: "Top 800+" },
-        { label: "Participating Nations", val: "6 ASEAN" },
-        { label: "Core Scope", val: "Cybersecurity" }
-      ],
-      overview: "Selected for the regional SEAMEO TVET Student Exchange program, gaining cross-border technical exposure to networking and cybersecurity.",
-      responsibilities: [
-        "Participated in hands-on technical labs with engineering peers from six ASEAN countries.",
-        "Executed packet inspection, protocol analysis, and traffic monitoring using Wireshark.",
-        "Configured local development and test server environments utilizing XAMPP."
-      ],
-      achievements: [
-        "Selected among 800+ university applicants representing Indonesia in regional technical exchange.",
-        "Completed cross-cultural technical coursework and practical cybersecurity fundamentals."
-      ],
-      skills: ["Wireshark", "Network Analysis", "XAMPP", "Cybersecurity Basics", "International Collaboration"]
-    }
   ],
 
   certifications: [
     {
+      title: "Managing Coliforms and E. Coli in your dairy plant",
+      issuer: "Dairysafe (Government of South Australia)",
+      validity: "Dec 2026",
+      url: "https://www.dairysafe.com.au"
+    },
+    {
       title: "Antimicrobial Resistance in Animals",
       issuer: "The Open University / The Fleming Fund",
-      validity: "Dec 2026"
+      validity: "Dec 2026",
+      url: "https://www.open.ac.uk"
+    },
+    {
+      title: "Antimicrobial Use (AMU) and Stewardship in Food-Producing Animals",
+      issuer: "The Open University / The Fleming Fund",
+      validity: "Dec 2026",
+      url: "https://www.open.ac.uk"
+    },
+    {
+      title: "Food Allergy and Intolerance Training",
+      issuer: "Food Standards Agency, United Kingdom",
+      validity: "Dec 2026",
+      url: "https://www.food.gov.uk"
     },
     {
       title: "E-learning Methodologies and Good Practices",
       issuer: "FAO (Food and Agriculture Organization)",
       validity: "Nov 2026",
-      credentialId: "6426327299MM"
+      credentialId: "6426327299MM",
+      url: "https://elearning.fao.org"
     },
     {
       title: "Science and Risk Analysis in Codex",
       issuer: "FAO (Food and Agriculture Organization)",
       validity: "Nov 2026",
-      credentialId: "9795851815MM"
+      credentialId: "9795851815MM",
+      url: "https://elearning.fao.org"
     },
     {
       title: "Responsible Use of Antibiotics in Livestock",
       issuer: "FAO (Food and Agriculture Organization)",
       validity: "Oct 2026",
-      credentialId: "8919176492MM"
-    },
-    {
-      title: "Hardware Installation Supervisor",
-      issuer: "BNSP (Badan Nasional Sertifikasi Profesi)",
-      validity: "Sep 2025 – Sep 2027",
-      credentialId: "213/LSP.928.1/IX/2025"
+      credentialId: "8919176492MM",
+      url: "https://elearning.fao.org"
     },
     {
       title: "Integrated Speaking English",
       issuer: "Language Center",
       validity: "Nov 2025",
       credentialId: "NO. 2864 / IS / XI / 2025"
+    },
+    {
+      title: "Hardware Installation Supervisor",
+      issuer: "BNSP (Badan Nasional Sertifikasi Profesi)",
+      validity: "Sep 2025 – Sep 2027",
+      credentialId: "213/LSP.928.1/IX/2025",
+      url: "https://bnsp.go.id"
+    },
+    {
+      title: "Google Analytics Certification",
+      issuer: "Google Digital Academy (Skillshop)",
+      validity: "Aug 2025 · Expired Aug 2026",
+      credentialId: "158655543",
+      url: "https://skillshop.exceedlms.com"
+    },
+    {
+      title: "Data Science & Analytics",
+      issuer: "HP LIFE",
+      validity: "Aug 2025",
+      url: "https://www.hp-life.org"
+    },
+    {
+      title: "Understanding AI and LLMs as a Network Engineer (AI4NE)",
+      issuer: "Cisco",
+      validity: "Apr 2025",
+      credentialId: "00u3r4mfcsq6UUJvp5d7",
+      url: "https://www.cisco.com"
+    },
+    {
+      title: "Algorithm & Data Structures with Python",
+      issuer: "Skilvul",
+      validity: "Sep 2024",
+      credentialId: "66d9189834148166cdcd7aac",
+      url: "https://skilvul.com"
     }
   ],
 
@@ -355,12 +359,10 @@ export const PORTFOLIO_DATA = {
       period: "Aug 2021 – Aug 2025",
       location: "Bogor, West Java, Indonesia",
       focus: [
-        "Database Systems",
-        "Data Mining",
-        "Machine Learning",
-        "IoT Project",
-        "Cloud Technology",
-        "Software Engineering"
+        "Production Management & Shift Leadership",
+        "QC & Lab Testing (milk intake, pasteurization, cheese making)",
+        "Machines & Tools Built (dashboards, ML risk scoring, CIP logs)",
+        "Field Production & Cold Chain Logistics"
       ]
     },
     {
@@ -411,6 +413,30 @@ export const PORTFOLIO_DATA = {
       description:
         "Applied fuzzy logic modeling in Python to predict rice production quantity in Bogor Regency from agricultural indicators.",
       stack: ["Python", "Fuzzy Logic", "Data Analysis"]
+    },
+    {
+      id: "mitrayasa-milk-dashboard",
+      name: "Digital Raw Milk Intake Dashboard",
+      context: "Data Engineering · Quality",
+      description:
+        "Real-time dashboard logging raw milk reception tests (pH, peroxide, carbonate, antibiotic residue) per container across supplier cooperatives, replacing paper intake logs at the Mitrayasa Dairy Natural intake point.",
+      stack: ["Python", "Google Sheets API", "React", "Dashboard"]
+    },
+    {
+      id: "mitrayasa-ml-risk",
+      name: "ML-Based Raw Milk Risk Scoring",
+      context: "Machine Learning · Predictive",
+      description:
+        "Predictive models scoring raw milk adulteration and spoilage risk per container before pasteurisation, helping floor teams prioritise high-risk milk and feeding daily production dashboards.",
+      stack: ["Python", "Scikit-Learn", "Pandas", "Anomaly Detection"]
+    },
+    {
+      id: "mitrayasa-cip",
+      name: "CIP Sanitation Verification Log",
+      context: "Food Safety · Sanitation",
+      description:
+        "Pre- and post-production Cleaning-in-Place (CIP) cycle logging: chemical dosing, hot-water circulation, and final rinse pH neutrality verification before line start-up.",
+      stack: ["CIP Sanitation", "pH Testing", "Floor Operations"]
     }
   ],
 
@@ -638,8 +664,13 @@ export const PORTFOLIO_DATA = {
   skillsData: [
     {
       title: "Dairy Operations & Factory Floor",
-      subtitle: "Hands-on manufacturing, quality assurance, cold chain logistics, and supply chain management.",
+      subtitle: "Hands-on manufacturing, quality assurance, cold chain logistics, supply chain, and food-safety compliance.",
       items: [
+        {
+          name: "Production Management & Shift Leadership",
+          description: "Directed end-to-end dairy facility operations, production targets, raw milk supply chain, team performance, and facility assets across two employers in Tasikmalaya.",
+          badge: "Head of Unit"
+        },
         {
           name: "R&D & Cheese Development",
           description: "Led first commercial Mozzarella and Cheddar formulation from trial batches to standardized floor production.",
@@ -657,7 +688,7 @@ export const PORTFOLIO_DATA = {
         },
         {
           name: "Quality Control & Lab Testing",
-          description: "Lactoscan multi-parameter testing, alcohol coagulation, peroxide adulteration screening, pH monitoring, and 3-batch retention.",
+          description: "Lactoscan multi-parameter testing, alcohol coagulation, peroxide adulteration screening, pH monitoring, mastitis & bacterial testing, and 3-batch retention.",
           badge: "Reject < 1%"
         },
         {
@@ -666,14 +697,14 @@ export const PORTFOLIO_DATA = {
           badge: "Chemical & Thermal CIP"
         },
         {
+          name: "Food Safety & AMR Compliance",
+          description: "FAO-certified on responsible antibiotic use in livestock, antimicrobial resistance (One Health), Codex science & risk analysis, and allergen/intolerance training. Applied to raw milk intake screening and supplier hygiene standards.",
+          badge: "FAO Certified"
+        },
+        {
           name: "Supplier Intelligence (KPS)",
           description: "Data-driven supplier evaluation analyzing Fat, SNF, and volume trends across Karya Nugraha, Kemuning, and Larasati cooperatives.",
           badge: "Intake Analytics"
-        },
-        {
-          name: "Food Safety & AMR Compliance",
-          description: "FAO-certified on responsible antibiotic use in livestock, applied to milk intake screening and supplier hygiene standards.",
-          badge: "FAO Certified"
         },
         {
           name: "Inventory & Stock Control",
@@ -688,28 +719,23 @@ export const PORTFOLIO_DATA = {
       ]
     },
     {
-      title: "Systems, IoT & Code",
-      subtitle: "Bridging physical factory floor operations with digital telemetry, automation, and analytics.",
+      title: "Production Systems & Quality Analytics",
+      subtitle: "Digital tools that support the factory floor and lab: production telemetry, QC data analysis, and raw milk quality scoring.",
       items: [
         {
-          name: "IoT & Embedded Telemetry",
-          description: "ESP32 and Arduino firmware, MQTT data streaming, industrial relay automation, and IP65 field-ready sensor housings.",
-          badge: "5+ Field Deployments"
+          name: "Floor Telemetry & IoT Monitoring",
+          description: "ESP32-based monitoring with relay control and cloud dashboards for real-time production-floor visibility, threshold-based alerts, and device-to-cloud logging.",
+          badge: "Production IoT"
         },
         {
-          name: "Data Analytics & ML Models",
-          description: "Python (Pandas, NumPy, Scikit-Learn) models that score raw milk adulteration risk and predict cheese curd yield before processing.",
-          badge: "Python / Data Science"
+          name: "QC Data Analytics & ML Scoring",
+          description: "Python models scoring raw milk adulteration and spoilage risk per container before pasteurisation, predicting cheese curd yield, and feeding daily QC dashboards. Random Forest & XGBoost.",
+          badge: "Lab Analytics"
         },
         {
-          name: "Modern Web Engineering",
-          description: "React, Next.js, TypeScript, and Tailwind CSS for high-performance operational dashboards, attendance systems, and company portfolios.",
-          badge: "Next.js / TypeScript"
-        },
-        {
-          name: "Hardware & Networking",
-          description: "BNSP Certified Hardware Supervisor, Cisco network routing & switching, Kominfo DTS Junior Network Engineer.",
-          badge: "BNSP & Cisco Certified"
+          name: "Raw Milk Intake Digitalisation",
+          description: "Replaced paper intake logs with a real-time dashboard logging Fat %, SNF, protein, alcohol stability, pH, and antibiotic residue across supplier cooperatives.",
+          badge: "Intake Dashboard"
         }
       ]
     }

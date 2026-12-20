@@ -39,6 +39,7 @@ const COPY = {
     academicDesc:
       'Formal training in computer engineering technology, applied to production problems rather than left in the classroom.',
     coursework: 'RELEVANT COURSEWORK',
+    appliedToWork: 'APPLIED TO MY CURRENT ROLE',
     pillarsKicker: 'CORE DISCIPLINE',
     pillarsTitle: 'The 4 Operational Pillars',
     pillarsDescLead: 'How we maintain',
@@ -74,6 +75,7 @@ const COPY = {
     academicDesc:
       'Pendidikan formal di teknologi rekayasa komputer, diterapkan pada masalah produksi dan bukan hanya ditinggalkan di ruang kelas.',
     coursework: 'MATA KULIAH RELEVAN',
+    appliedToWork: 'DITERAPKAN PADA PERAN SAYA SEKARANG',
     pillarsKicker: 'DISIPLIN INTI',
     pillarsTitle: '4 Pilar Operasional',
     pillarsDescLead: 'Bagaimana kami menjaga',
@@ -214,40 +216,51 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="card-surface p-7 rounded-2xl space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-xl bg-[#164E3A] text-white flex items-center justify-center shrink-0">
-                <GraduationCap className="w-5 h-5 text-emerald-200" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {data.education.map((edu) => (
+            <div
+              key={edu.institution}
+              className="card-surface p-7 rounded-2xl space-y-4"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#164E3A] text-white flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-5 h-5 text-emerald-200" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-[#111827]">
+                      {edu.institution}
+                    </h3>
+                    <p className="text-sm text-[#4B5563] mt-0.5">
+                      {edu.degree} · {edu.field}
+                    </p>
+                  </div>
+                </div>
+                <div className="sm:text-right text-xs text-[#6B7280] space-y-1">
+                  <p className="font-mono font-semibold text-[#164E3A]">
+                    {edu.period}
+                  </p>
+                  <p>{edu.location}</p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-xl font-bold text-[#111827]">{edu.institution}</h3>
-                <p className="text-sm text-[#4B5563] mt-0.5">
-                  {edu.degree} · {edu.field}
-                </p>
-              </div>
-            </div>
-            <div className="sm:text-right text-xs text-[#6B7280] space-y-1">
-              <p className="font-mono font-semibold text-[#164E3A]">{edu.period}</p>
-              <p>{edu.location}</p>
-            </div>
-          </div>
 
-          <div className="pt-4 border-t border-gray-100">
-            <span className="text-[10px] font-mono uppercase font-bold text-[#164E3A] tracking-wider block mb-2">
-              {t.coursework}
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {edu.focus.map((topic) => (
-                <span
-                  key={topic}
-                  className="px-2.5 py-1 rounded-md bg-[#164E3A]/5 border border-[#164E3A]/15 text-[11px] font-medium text-[#164E3A]"
-                >
-                  {topic}
+              <div className="pt-4 border-t border-gray-100">
+                <span className="text-[10px] font-mono uppercase font-bold text-[#164E3A] tracking-wider block mb-2">
+                  {edu.institution === 'Institut Pertanian Bogor (IPB University)' ? t.appliedToWork : t.coursework}
                 </span>
-              ))}
+                <div className="flex flex-wrap gap-2">
+                  {edu.focus.map((topic) => (
+                    <span
+                      key={topic}
+                      className="px-2.5 py-1 rounded-md bg-[#164E3A]/5 border border-[#164E3A]/15 text-[11px] font-medium text-[#164E3A]"
+                    >
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
 

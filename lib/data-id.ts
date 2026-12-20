@@ -171,89 +171,93 @@ export const PORTFOLIO_DATA_ID = {
       ],
       skills: ["Manajemen Proyek", "Web Dev Siklus Penuh", "WhatsApp API", "JavaScript", "UI/UX Responsif", "Optimasi SEO"]
     },
-    {
-      role: "Insinyur Internet of Things (IoT)",
-      company: "PT Matra Kreasi Mandiri",
-      location: "Bogor, Jawa Barat (Di Lokasi)",
-      period: "Agu 2024 – Nov 2024",
-      type: "Magang · Engineering",
-      kpis: [
-        { label: "Hardware Dikalibrasi", val: "24+" },
-        { label: "Latensi", val: "<1s" },
-        { label: "Sistem", val: "Device-to-Cloud" }
-      ],
-      overview: "Mengembangkan dan memelihara sistem otomasi berbasis IoT, mengintegrasikan sensor, mikrokontroler, dan alat pemantauan berbasis cloud.",
-      responsibilities: [
-        "Merancang solusi pemantauan untuk pengumpulan data real-time, diagnostik sistem, dan komunikasi device-to-cloud.",
-        "Melakukan pengujian hardware, kalibrasi, dan validasi wiring untuk memastikan keandalan sistem.",
-        "Menerapkan fitur otomasi seperti kontrol relay, notifikasi alert, dan alur dokumentasi teknis."
-      ],
-      achievements: [
-        "Meningkatkan uptime sistem dan responsivitas diagnostik pada seluruh setup pemantauan IoT yang aktif.",
-        "Menstandarkan protokol pengujian dan dokumentasi teknis untuk mempercepat onboarding dan troubleshooting hardware."
-      ],
-      skills: ["Otomasi IoT", "ESP32 & Sensor", "Kontrol Relay", "Kalibrasi Hardware", "Device-to-Cloud", "Update Firmware"]
-    },
-    {
-      role: "Mahasiswa Pertukaran",
-      company: "Politeknik Mersing",
-      location: "Johor, Malaysia (Di Lokasi)",
-      period: "Mei 2022 – Jun 2022",
-      type: "Kontrak · ASEAN SEAMEO TVET",
-      kpis: [
-        { label: "Kohort Terpilih", val: "Top 800+" },
-        { label: "Negara ASEAN", val: "6 Negara" },
-        { label: "Cakupan Inti", val: "Cybersecurity" }
-      ],
-      overview: "Terpilih dalam program pertukaran mahasiswa regional SEAMEO TVET, memperoleh paparan teknis lintas negara di bidang jaringan dan cybersecurity.",
-      responsibilities: [
-        "Mengikuti lab teknis praktik langsung bersama rekan-rekan engineering dari enam negara ASEAN.",
-        "Melakukan packet inspection, analisis protokol, dan pemantauan trafik menggunakan Wireshark.",
-        "Mengonfigurasi lingkungan server pengembangan dan pengujian lokal menggunakan XAMPP."
-      ],
-      achievements: [
-        "Terpilih di antara 800+ pelamar universitas untuk mewakili Indonesia dalam pertukaran teknis regional.",
-        "Menyelesaikan coursework teknis lintas budaya dan dasar-dasar praktik cybersecurity."
-      ],
-      skills: ["Wireshark", "Analisis Jaringan", "XAMPP", "Dasar Cybersecurity", "Kolaborasi Internasional"]
-    }
   ],
 
   certifications: [
     {
+      title: "Managing Coliforms and E. Coli in your dairy plant",
+      issuer: "Dairysafe (Pemerintah Australia Selatan)",
+      validity: "Des 2026",
+      url: "https://www.dairysafe.com.au"
+    },
+    {
       title: "Antimicrobial Resistance in Animals",
       issuer: "The Open University / The Fleming Fund",
-      validity: "Des 2026"
+      validity: "Des 2026",
+      url: "https://www.open.ac.uk"
+    },
+    {
+      title: "Antimicrobial Use (AMU) and Stewardship in Food-Producing Animals",
+      issuer: "The Open University / The Fleming Fund",
+      validity: "Des 2026",
+      url: "https://www.open.ac.uk"
+    },
+    {
+      title: "Food Allergy and Intolerance Training",
+      issuer: "Food Standards Agency, United Kingdom",
+      validity: "Des 2026",
+      url: "https://www.food.gov.uk"
     },
     {
       title: "E-learning Methodologies and Good Practices",
       issuer: "FAO (Food and Agriculture Organization)",
       validity: "Nov 2026",
-      credentialId: "6426327299MM"
+      credentialId: "6426327299MM",
+      url: "https://elearning.fao.org"
     },
     {
       title: "Science and Risk Analysis in Codex",
       issuer: "FAO (Food and Agriculture Organization)",
       validity: "Nov 2026",
-      credentialId: "9795851815MM"
+      credentialId: "9795851815MM",
+      url: "https://elearning.fao.org"
     },
     {
       title: "Responsible Use of Antibiotics in Livestock",
       issuer: "FAO (Food and Agriculture Organization)",
       validity: "Okt 2026",
-      credentialId: "8919176492MM"
-    },
-    {
-      title: "Hardware Installation Supervisor",
-      issuer: "BNSP (Badan Nasional Sertifikasi Profesi)",
-      validity: "Sep 2025 – Sep 2027",
-      credentialId: "213/LSP.928.1/IX/2025"
+      credentialId: "8919176492MM",
+      url: "https://elearning.fao.org"
     },
     {
       title: "Integrated Speaking English",
       issuer: "Language Center",
       validity: "Nov 2025",
       credentialId: "NO. 2864 / IS / XI / 2025"
+    },
+    {
+      title: "Hardware Installation Supervisor",
+      issuer: "BNSP (Badan Nasional Sertifikasi Profesi)",
+      validity: "Sep 2025 – Sep 2027",
+      credentialId: "213/LSP.928.1/IX/2025",
+      url: "https://bnsp.go.id"
+    },
+    {
+      title: "Google Analytics Certification",
+      issuer: "Google Digital Academy (Skillshop)",
+      validity: "Agu 2025 · Expired Agu 2026",
+      credentialId: "158655543",
+      url: "https://skillshop.exceedlms.com"
+    },
+    {
+      title: "Data Science & Analytics",
+      issuer: "HP LIFE",
+      validity: "Agu 2025",
+      url: "https://www.hp-life.org"
+    },
+    {
+      title: "Understanding AI and LLMs as a Network Engineer (AI4NE)",
+      issuer: "Cisco",
+      validity: "Apr 2025",
+      credentialId: "00u3r4mfcsq6UUJvp5d7",
+      url: "https://www.cisco.com"
+    },
+    {
+      title: "Algorithm & Data Structures with Python",
+      issuer: "Skilvul",
+      validity: "Sep 2024",
+      credentialId: "66d9189834148166cdcd7aac",
+      url: "https://skilvul.com"
     }
   ],
 
@@ -266,12 +270,10 @@ export const PORTFOLIO_DATA_ID = {
       period: "Agu 2021 – Agu 2025",
       location: "Bogor, Jawa Barat, Indonesia",
       focus: [
-        "Sistem Basis Data",
-        "Penambangan Data",
-        "Machine Learning",
-        "Proyek IoT",
-        "Teknologi Cloud",
-        "Rekayasa Perangkat Lunak"
+        "Manajemen Produksi & Kepemilikan Shift",
+        "Uji Kualitas & Laboratorium (intake susu, pasteurisasi, pembuatan keju)",
+        "Mesin & Alat yang Dibangun (dashboard, skoring risiko ML, log CIP)",
+        "Produksi Lapangan & Logistik Rantai Dingin"
       ]
     },
     {
@@ -322,6 +324,30 @@ export const PORTFOLIO_DATA_ID = {
       description:
         "Menerapkan pemodelan fuzzy logic di Python untuk memprediksi jumlah produksi beras di Kabupaten Bogor dari indikator pertanian.",
       stack: ["Python", "Fuzzy Logic", "Analisis Data"]
+    },
+    {
+      id: "mitrayasa-milk-dashboard",
+      name: "Dashboard Penerimaan Susu Segar Digital",
+      context: "Rekayasa Data · Mutu",
+      description:
+        "Dashboard real-time yang mencatat uji penerimaan susu segar (pH, peroksida, karbonat, residu antibiotik) per kontainer di seluruh koperasi pemasok, menggantikan pencatatan intake kertas di titik penerimaan Mitrayasa Dairy Natural.",
+      stack: ["Python", "Google Sheets API", "React", "Dashboard"]
+    },
+    {
+      id: "mitrayasa-ml-risk",
+      name: "Peringkat Risiko Susu Segar Berbasis ML",
+      context: "Machine Learning · Prediktif",
+      description:
+        "Model prediktif yang menilai risiko pemalsuan dan pembusukan susu segar per kontainer sebelum pasteurisasi, membantu tim lantai memprioritaskan susu berisiko tinggi dan mengisi dashboard produksi harian.",
+      stack: ["Python", "Scikit-Learn", "Pandas", "Deteksi Anomali"]
+    },
+    {
+      id: "mitrayasa-cip",
+      name: "Log Verifikasi Sanitasi CIP",
+      context: "Keamanan Pangan · Sanitasi",
+      description:
+        "Pencatatan siklus sanitasi Cleaning-in-Place (CIP) sebelum dan sesudah produksi: takaran bahan kimia, sirkulasi air panas, dan verifikasi netralitas pH bilasan akhir sebelum linia produksi dihidupkan.",
+      stack: ["Sanitasi CIP", "Uji pH", "Operasional Lantai Produksi"]
     }
   ],
 
@@ -549,8 +575,13 @@ export const PORTFOLIO_DATA_ID = {
   skillsData: [
     {
       title: "Operasional Susu & Lantai Pabrik",
-      subtitle: "Manufaktur langsung, penjaminan mutu, logistik rantai dingin, dan manajemen rantai pasok.",
+      subtitle: "Manufaktur langsung, penjaminan mutu, logistik rantai dingin, manajemen rantai pasok, dan kepatuhan keamanan pangan.",
       items: [
+        {
+          name: "Manajemen Produksi & Kepemilikan Shift",
+          description: "Mengarahkan operasional fasilitas susu dari hulu ke hilir, target produksi, rantai pasok susu segar, performa tim, dan aset fasilitas di dua tempat kerja di Tasikmalaya.",
+          badge: "Kepala Unit"
+        },
         {
           name: "R&D & Pengembangan Keju",
           description: "Memimpin formulasi komersial pertama Mozzarella dan Cheddar dari batch uji hingga produksi lantai yang terstandar.",
@@ -568,7 +599,7 @@ export const PORTFOLIO_DATA_ID = {
         },
         {
           name: "Kendali Mutu & Uji Laboratorium",
-          description: "Uji multi-parameter Lactoscan, koagulasi alkohol, skrining pemalsuan peroksida, pemantauan pH, dan retensi 3 batch.",
+          description: "Uji multi-parameter Lactoscan, koagulasi alkohol, skrining pemalsuan peroksida, pemantauan pH, uji mastitis & bakteri, dan retensi 3 batch.",
           badge: "Reject < 1%"
         },
         {
@@ -577,14 +608,14 @@ export const PORTFOLIO_DATA_ID = {
           badge: "CIP Kimia & Termal"
         },
         {
+          name: "Keamanan Pangan & Kepatuhan AMR",
+          description: "Tersertifikasi FAO dalam penggunaan antibiotik yang bertanggung jawab pada ternak, resistensi antimikroba (One Health), analisis risiko Codex, dan pelatihan alergi & intoleransi pangan. Diterapkan pada skrining intake susu dan standar higiene pemasok.",
+          badge: "Tersertifikasi FAO"
+        },
+        {
           name: "Intelijen Pemasok (KPS)",
           description: "Evaluasi pemasok berbasis data dengan menganalisis tren Fat, SNF, dan volume di koperasi Karya Nugraha, Kemuning, dan Larasati.",
           badge: "Analitik Intake"
-        },
-        {
-          name: "Keamanan Pangan & Kepatuhan AMR",
-          description: "Tersertifikasi FAO dalam penggunaan antibiotik yang bertanggung jawab pada ternak, diterapkan pada skrining intake susu dan standar higiene pemasok.",
-          badge: "Tersertifikasi FAO"
         },
         {
           name: "Pengendalian Inventori & Stok",
@@ -599,28 +630,23 @@ export const PORTFOLIO_DATA_ID = {
       ]
     },
     {
-      title: "Sistem, IoT & Kode",
-      subtitle: "Menjembatani operasional lantai pabrik fisik dengan telemetri digital, otomasi, dan analitik.",
+      title: "Sistem Produksi & Analitik Kualitas",
+      subtitle: "Alat digital yang mendukung lantai pabrik dan laboratorium: telemetri produksi, analisis data QC, dan skor kualitas susu segar.",
       items: [
         {
-          name: "Telemetri IoT & Embedded",
-          description: "Firmware ESP32 dan Arduino, streaming data MQTT, otomasi relay industri, dan housing sensor siap lapangan IP65.",
-          badge: "5+ Deployment Lapangan"
+          name: "Telemetri Lantai & Pemantauan IoT",
+          description: "Pemantauan berbasis ESP32 dengan kontrol relay dan dashboard cloud untuk visibilitas real-time lantai produksi, notifikasi berbasis ambang batas, dan pencatatan device-to-cloud.",
+          badge: "Produksi IoT"
         },
         {
-          name: "Analitik Data & Model ML",
-          description: "Model Python (Pandas, NumPy, Scikit-Learn) yang menilai risiko pemalsuan susu segar dan memprediksi curd yield keju sebelum pemrosesan.",
-          badge: "Python / Data Science"
+          name: "Analitik Data QC & Skoring ML",
+          description: "Model Python yang menilai risiko pemalsuan dan pembusukan susu segar per kontainer sebelum pasteurisasi, memprediksi curd yield keju, dan mengisi dashboard QC harian. Random Forest & XGBoost.",
+          badge: "Analitik Lab"
         },
         {
-          name: "Rekayasa Web Modern",
-          description: "React, Next.js, TypeScript, dan Tailwind CSS untuk dashboard operasional berperforma tinggi, sistem absensi, dan portofolio perusahaan.",
-          badge: "Next.js / TypeScript"
-        },
-        {
-          name: "Hardware & Jaringan",
-          description: "BNSP Certified Hardware Supervisor, routing & switching jaringan Cisco, Kominfo DTS Junior Network Engineer.",
-          badge: "Tersertifikasi BNSP & Cisco"
+          name: "Digitalisasi Intake Susu Segar",
+          description: "Mengganti log intake kertas dengan dashboard real-time yang mencatat Fat %, SNF, protein, stabilitas alkohol, pH, dan residu antibiotik di seluruh koperasi pemasok.",
+          badge: "Dashboard Intake"
         }
       ]
     }
