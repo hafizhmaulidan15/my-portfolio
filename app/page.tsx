@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight, Factory, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Factory, ChevronRight, Globe, MapPin } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import FloorTelemetryWidget from '@/components/FloorTelemetryWidget';
 import EndorsementSection from '@/components/EndorsementSection';
@@ -9,6 +9,15 @@ import CountUp from '@/components/CountUp';
 import { PORTFOLIO_DATA, PORTFOLIO_STATS } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { useLanguage } from '@/components/LanguageProvider';
+import { useRegion } from '@/components/RegionProvider';
+import {
+  getRegionGreeting,
+  getHeroSubheading,
+  getHeroCtaPrimary,
+  getRegionBadgeText,
+  getRegionLabel,
+  type Region,
+} from '@/lib/region';
 import { fadeUp, stagger, viewportOnce } from '@/lib/motion';
 
 const COPY = {
@@ -68,11 +77,24 @@ const COPY = {
 
 export default function HomePage() {
   const { lang } = useLanguage();
+  const { region, setRegion, isDetected } = useRegion();
   const reduceMotion = useReducedMotion();
   const t = COPY[lang];
   const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
   const locale = lang === 'id' ? 'id-ID' : 'en-US';
   const reveal = reduceMotion ? undefined : fadeUp;
+
+  const greeting = getRegionGreeting(region, lang);
+  const dynamicSubheading = getHeroSubheading(region, lang);
+  const dynamicCta = getHeroCtaPrimary(region, lang);
+  const badgeText = getRegionBadgeText(region, lang);
+
+  const regionOptions: { value: Region; label: string }[] = [
+    { value: 'AU', label: lang === 'en' ? 'Australia (WHV 462)' : 'Australia (WHV 462)' },
+    { value: 'NZ', label: lang === 'en' ? 'New Zealand (Master’s)' : 'Selandia Baru (Master)' },
+    { value: 'ID', label: lang === 'en' ? 'Indonesia' : 'Indonesia' },
+    { value: 'INTL', label: lang === 'en' ? 'International' : 'Internasional' },
+  ];
 
   return (
     <div className="space-y-24 py-8 sm:py-12">
@@ -88,10 +110,36 @@ export default function HomePage() {
             animate={reduceMotion ? undefined : 'show'}
           >
 
-            {/* Kicker badge */}
+            {/* Personalized greeting */}
+            <motion.div variants={reveal} className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#164E3A]/10 border border-[#164E3A]/20 text-xs font-semibold text-[#164E3A]">
+              <Globe className="w-3 h-3" />
+              <span>{greeting}, Hafizh di sini.</span>
+            </motion.div>
+
+            {/* Region spotlight badge */}
             <motion.div variants={reveal} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#164E3A]">
               <Factory className="w-3.5 h-3.5" />
-              <span>{t.kicker}</span>
+              <span>{badgeText}</span>
+            </motion.div>
+
+            {/* Region selector (manual override) */}
+            <motion.div variants={reveal} className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-[10px] font-mono text-gray-400">
+                {isDetected ? lang === 'en' ? 'Detected automatically' : 'Terdeteksi otomatis' : lang === 'en' ? 'Manual pick' : 'Pilihan manual'}
+              </span>
+              {regionOptions.map((opt) => (
+                <button
+                  key={opt.value}
+                  onClick={() => setRegion(opt.value)}
+                  className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-medium transition-colors border ${
+                    region === opt.value
+                      ? 'bg-[#164E3A] text-white border-[#164E3A]'
+                      : 'bg-white border-gray-200 text-gray-600 hover:border-[#164E3A]/50'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </motion.div>
 
             {/* Display Headline with custom accent */}
@@ -109,9 +157,9 @@ export default function HomePage() {
               </span>
             </motion.h1>
 
-            {/* Subheading */}
+            {/* Subheading (dynamic by region) */}
             <motion.p variants={reveal} className="text-lg text-[#4B5563] leading-relaxed max-w-2xl font-normal">
-              {t.subheading}
+              {dynamicSubheading}
             </motion.p>
 
             {/* Primary Action Buttons */}
@@ -120,7 +168,7 @@ export default function HomePage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#164E3A] rounded-xl hover:bg-[#11382A] transition-all shadow-sm hover:shadow-md"
               >
-                {t.ctaPrimary}
+                {dynamicCta}
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
 

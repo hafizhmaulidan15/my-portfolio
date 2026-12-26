@@ -15,6 +15,8 @@ import {
 import { PORTFOLIO_DATA } from '@/lib/data';
 import { PORTFOLIO_DATA_ID } from '@/lib/data-id';
 import { useLanguage } from '@/components/LanguageProvider';
+import { useRegion } from '@/components/RegionProvider';
+import { type Region } from '@/lib/region';
 
 const COPY = {
   en: {
@@ -81,8 +83,23 @@ const COPY = {
 
 export default function ExperiencePage() {
   const { lang } = useLanguage();
+  const { region } = useRegion();
   const t = COPY[lang];
   const data = lang === 'en' ? PORTFOLIO_DATA : PORTFOLIO_DATA_ID;
+
+  // Reorder roles so the most relevant to the visitor's region shows first.
+  const regionPriority: Record<Region, string[]> = {
+    AU: ['Head of Unit Production & Operations', 'Production Assistant', 'Machine Learning & Data Engineer', 'Web Project Lead'],
+    NZ: ['Machine Learning & Data Engineer', 'Head of Unit Production & Operations', 'Production Assistant', 'Web Project Lead'],
+    ID: ['Head of Unit Production & Operations', 'Production Assistant', 'Machine Learning & Data Engineer', 'Web Project Lead'],
+    INTL: ['Head of Unit Production & Operations', 'Machine Learning & Data Engineer', 'Production Assistant', 'Web Project Lead'],
+  };
+
+  const orderedExperience = [...data.experience].sort((a, b) => {
+    const pa = regionPriority[region].indexOf(a.role);
+    const pb = regionPriority[region].indexOf(b.role);
+    return pa - pb;
+  });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
@@ -113,7 +130,7 @@ export default function ExperiencePage() {
         </div>
 
         <div className="space-y-8">
-          {data.experience.map((item) => (
+          {orderedExperience.map((item) => (
             <div
               key={item.role + item.period}
               className="card-surface p-7 sm:p-9 rounded-3xl space-y-7 hover:border-[#164E3A]/40 transition-all border border-gray-200/80"

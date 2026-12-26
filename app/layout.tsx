@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import DevErrorGuard from '@/components/DevErrorGuard';
 import { LanguageProvider } from '@/components/LanguageProvider';
+import { RegionProvider } from '@/components/RegionProvider';
 import { SITE_NAME, SITE_URL } from '@/lib/seo';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -126,9 +127,11 @@ export default function RootLayout({
         <LanguageProvider>
           <DevErrorGuard />
           <Navbar />
-          <div className="flex-1">
-            {children}
-          </div>
+          <RegionProvider>
+            <div className="flex-1">
+              {children}
+            </div>
+          </RegionProvider>
           <Footer />
         </LanguageProvider>
       </body>
